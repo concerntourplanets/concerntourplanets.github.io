@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Concern Tour Planners — Fleet & Trip Portal</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <!-- Cloudflare Turnstile Script -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #f5f5f7 0%, #e8eaed 50%, #f2f2f7 100%);
@@ -961,6 +963,9 @@
           </div>
         </div>
 
+        <!-- Invisible Cloudflare Turnstile Widget -->
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGlq3BrtPr9HiEI-" data-callback="onTurnstileSuccess" data-theme="light"></div>
+
         <button type="submit" id="loginBtn" class="btn-primary">
           <span id="loginBtnText">Sign In</span>
         </button>
@@ -1218,7 +1223,8 @@
   </div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbz-6kcAxjgpo8eLLFVsFpx3aIBNtGnEaN0hXcuwJm6T8xTuMhrZt2PWX4unKj8wTj83LA/exec";
+    // Cloudflare Worker Proxy URL (നിങ്ങളുടെ Apps Script URL ഇതിനുള്ളിൽ സുരക്ഷിതമായി ഒളിപ്പിച്ചിരിക്കുന്നു)
+    const API_URL = "https://ctp-proxy.concerntourplanets.workers.dev";
     const STORAGE_KEY = "ctp_auth_session_v1";
 
     let currentUser = null;
@@ -1229,6 +1235,11 @@
     let currentCalDate = new Date();
     let selectedDateFilter = null;
     let lockTimerInterval = null;
+    let turnstileToken = null;
+
+    function onTurnstileSuccess(token) {
+      turnstileToken = token;
+    }
 
     // ഓരോ ആക്ടിവിറ്റിയിലും അപ്പോഴത്തെ ലൈവ് IP എടുക്കുന്നു
     async function fetchLiveIp() {
@@ -1292,7 +1303,7 @@
       return str;
     }
 
-    // എല്ലാ ആക്ടിവിറ്റികൾക്കൊപ്പവും ഡിവൈസ് പേരും അപ്പോഴത്തെ ലൈവ് IP-യും അയക്കുന്നു
+    // എല്ലാ ആക്ടിവിറ്റികൾക്കൊപ്പവും ഡിവൈസ് പേരും അപ്പോഴത്തെ ലൈവ് IP-യും Cloudflare Worker വഴി അയക്കുന്നു
     async function callApi(payload) {
       const liveIp = await fetchLiveIp();
       payload.deviceInfo = getDeviceInfo();
@@ -1300,7 +1311,7 @@
 
       const response = await fetch(API_URL, {
         method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
       });
       return await response.json();
@@ -1388,6 +1399,11 @@
       const btn = document.getElementById("loginBtn");
       const btnText = document.getElementById("loginBtnText");
 
+      if (!turnstileToken) {
+        showLoginAlert("Security check in progress. Please wait a second and click Sign In again.", "error");
+        return;
+      }
+
       document.getElementById("loginAlert").classList.add("hidden");
       btn.disabled = true;
       btnText.innerHTML = `<span class="spinner"></span> Signing In...`;
@@ -1396,7 +1412,8 @@
         const res = await callApi({
           action: "login",
           username: username,
-          password: password
+          password: password,
+          turnstileToken: turnstileToken
         });
 
         if (res.status === "success") {
@@ -1418,15 +1435,21 @@
         } else if (res.status === "locked") {
           showLoginAlert(res.message, "locked");
           startLockCountdown(res.remainingSeconds || 30);
+          if (window.turnstile) turnstile.reset();
+          turnstileToken = null;
         } else {
           showLoginAlert(res.message || "Authentication failed.", "error");
           btn.disabled = false;
           btnText.textContent = "Sign In";
+          if (window.turnstile) turnstile.reset();
+          turnstileToken = null;
         }
       } catch (err) {
         showLoginAlert("Network error. Please check your connection and try again.", "error");
         btn.disabled = false;
         btnText.textContent = "Sign In";
+        if (window.turnstile) turnstile.reset();
+        turnstileToken = null;
       }
     }
 
