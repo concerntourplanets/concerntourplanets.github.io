@@ -45,7 +45,6 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Soft Shapes */
     .ambient-orb {
       position: fixed;
       border-radius: 50%;
@@ -656,7 +655,6 @@
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    /* ട്രിപ്പ് ഉള്ള ദിവസങ്ങൾ - പച്ച കളർ */
     .cal-day.has-trip {
       background: rgba(52, 199, 89, 0.22);
       color: #167a32;
@@ -664,7 +662,6 @@
       font-weight: 700;
     }
 
-    /* ട്രിപ്പ് ഇല്ലാത്ത ദിവസങ്ങൾ - ചുവപ്പ് കളർ */
     .cal-day.no-trip {
       background: rgba(255, 59, 48, 0.14);
       color: #c92a22;
@@ -1233,6 +1230,25 @@
     let selectedDateFilter = null;
     let lockTimerInterval = null;
 
+    // ഓരോ ആക്ടിവിറ്റിയിലും അപ്പോഴത്തെ ലൈവ് IP എടുക്കുന്നു
+    async function fetchLiveIp() {
+      try {
+        const res = await fetch("https://api.ipify.org?format=json");
+        const data = await res.json();
+        if (data && data.ip) return data.ip;
+      } catch (e) {
+        try {
+          const resFallback = await fetch("https://api64.ipify.org?format=json");
+          const dataFallback = await resFallback.json();
+          if (dataFallback && dataFallback.ip) return dataFallback.ip;
+        } catch (err) {
+          return "Unknown IP";
+        }
+      }
+      return "Unknown IP";
+    }
+
+    // ഡിവൈസ് സെഷൻ കട്ടാകാതിരിക്കാൻ ഇതിൽ IP ചേർക്കുന്നില്ല (Android (Chrome) എന്ന് മാത്രം നിൽക്കും)
     function getDeviceInfo() {
       const ua = navigator.userAgent;
       let browser = "Browser";
@@ -1276,8 +1292,12 @@
       return str;
     }
 
+    // എല്ലാ ആക്ടിവിറ്റികൾക്കൊപ്പവും ഡിവൈസ് പേരും അപ്പോഴത്തെ ലൈവ് IP-യും അയക്കുന്നു
     async function callApi(payload) {
+      const liveIp = await fetchLiveIp();
       payload.deviceInfo = getDeviceInfo();
+      payload.ipAddress = liveIp;
+
       const response = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1292,7 +1312,6 @@
       document.getElementById("loginView").classList.remove("hidden");
     }
 
-    // Boot Check with Buffering Screen
     window.addEventListener("DOMContentLoaded", async () => {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
