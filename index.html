@@ -637,51 +637,88 @@
     .cal-days {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 6px;
     }
 
     .cal-day {
       aspect-ratio: 1;
       border-radius: 10px;
-      border: none;
+      border: 1px solid transparent;
       background: transparent;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-primary);
       cursor: pointer;
       position: relative;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s ease;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    /* ട്രിപ്പ് ഉള്ള ദിവസങ്ങൾ - പച്ച കളർ */
+    .cal-day.has-trip {
+      background: rgba(52, 199, 89, 0.22);
+      color: #167a32;
+      border-color: rgba(52, 199, 89, 0.45);
+      font-weight: 700;
+    }
+
+    /* ട്രിപ്പ് ഇല്ലാത്ത ദിവസങ്ങൾ - ചുവപ്പ് കളർ */
+    .cal-day.no-trip {
+      background: rgba(255, 59, 48, 0.14);
+      color: #c92a22;
+      border-color: rgba(255, 59, 48, 0.28);
     }
 
     .cal-day:hover:not(.empty) {
-      background: rgba(0, 0, 0, 0.06);
+      filter: brightness(0.94);
+      transform: scale(1.04);
     }
 
     .cal-day.today {
-      font-weight: 700;
-      color: var(--blue-apple);
+      box-shadow: inset 0 0 0 2px var(--blue-apple);
     }
 
     .cal-day.selected {
       background: var(--accent-black) !important;
       color: #ffffff !important;
+      border-color: var(--accent-black) !important;
       font-weight: 700;
     }
 
-    .cal-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--blue-apple);
-      margin-top: 2px;
+    .cal-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--subtle-border);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
-    .cal-day.selected .cal-dot {
-      background: #ffffff;
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-box {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+    }
+
+    .legend-green {
+      background: rgba(52, 199, 89, 0.35);
+      border: 1px solid rgba(52, 199, 89, 0.6);
+    }
+
+    .legend-red {
+      background: rgba(255, 59, 48, 0.24);
+      border: 1px solid rgba(255, 59, 48, 0.45);
     }
 
     .trip-item {
@@ -1011,8 +1048,14 @@
               <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
             </div>
             <div id="calDaysGrid" class="cal-days"></div>
-            <div style="margin-top: 12px; display: flex; justify-content: space-between; align-items: center;">
-              <span id="selectedDateLabel" style="font-size: 12px; color: var(--text-secondary);">Showing all upcoming trips</span>
+
+            <div class="cal-legend">
+              <span class="legend-item"><span class="legend-box legend-green"></span> Trip Scheduled</span>
+              <span class="legend-item"><span class="legend-box legend-red"></span> No Trip / Free</span>
+            </div>
+
+            <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+              <span id="selectedDateLabel" style="font-size: 12px; color: var(--text-secondary);">Showing all scheduled trips</span>
               <button type="button" class="pill-btn" style="padding: 4px 10px; font-size: 11px;" onclick="clearDateFilter()">All Dates</button>
             </div>
           </div>
@@ -1219,6 +1262,18 @@
         return `https://lh3.googleusercontent.com/d/${matchIdParam[1]}`;
       }
       return clean;
+    }
+
+    function formatTripTime(rawTime) {
+      if (!rawTime) return "";
+      const str = String(rawTime).trim();
+      if (str.includes("GMT") || str.includes("1899") || str.includes("T")) {
+        const d = new Date(str);
+        if (!isNaN(d.getTime())) {
+          return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
+        }
+      }
+      return str;
     }
 
     async function callApi(payload) {
@@ -1516,11 +1571,11 @@
         const hasTrip = tripDatesSet.has(dateStr);
         const isToday = dateStr === todayStr;
         const isSelected = dateStr === selectedDateFilter;
+        const statusClass = hasTrip ? "has-trip" : "no-trip";
 
         html += `
-          <button type="button" class="cal-day ${isToday ? "today" : ""} ${isSelected ? "selected" : ""}" onclick="selectCalendarDate('${dateStr}')">
+          <button type="button" class="cal-day ${statusClass} ${isToday ? "today" : ""} ${isSelected ? "selected" : ""}" onclick="selectCalendarDate('${dateStr}')">
             <span>${d}</span>
-            ${hasTrip ? `<span class="cal-dot"></span>` : ""}
           </button>
         `;
       }
@@ -1557,10 +1612,11 @@
 
       container.innerHTML = filtered.map(trip => {
         const isCombo = trip.tripId.startsWith("CMB-") || (trip.notes && trip.notes.startsWith("[COMBO:"));
+        const cleanTime = formatTripTime(trip.tripTime);
         return `
           <div class="trip-item">
             <div>
-              <span class="trip-date-pill">${trip.tripDate}${trip.tripTime ? " • " + trip.tripTime : ""}</span>
+              <span class="trip-date-pill">${trip.tripDate}${cleanTime ? " • " + cleanTime : ""}</span>
               ${isCombo ? `<span class="combo-pill">COMBO</span>` : ""}
               <div class="trip-route">${trip.route}</div>
               <div class="trip-sub">
