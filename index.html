@@ -203,7 +203,7 @@
       padding-left: 4px;
     }
 
-    .apple-input {
+    .apple-input, .apple-select {
       width: 100%;
       padding: 13px 15px;
       border-radius: var(--radius-sm);
@@ -215,7 +215,7 @@
       transition: all 0.2s ease;
     }
 
-    .apple-input:focus {
+    .apple-input:focus, .apple-select:focus {
       border-color: var(--accent-black);
       background: #ffffff;
       box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08);
@@ -521,6 +521,30 @@
       letter-spacing: 0.03em;
     }
 
+    .bus-access-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      backdrop-filter: blur(8px);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .chip-owner {
+      background: rgba(52, 199, 89, 0.9);
+      color: #fff;
+    }
+
+    .chip-viewer {
+      background: rgba(28, 28, 30, 0.78);
+      color: #f2f2f7;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
     .bus-body {
       padding: 16px;
       flex: 1;
@@ -557,6 +581,11 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .btn-card-open.viewer-mode-btn {
+      background: #e5e5ea;
+      color: var(--text-primary);
     }
 
     .btn-card-icon {
@@ -768,7 +797,18 @@
       line-height: 1.45;
     }
 
-    /* ================= COMBO BUS SELECTOR CHECKBOXES ================= */
+    .viewer-notice-banner {
+      background: rgba(0, 113, 227, 0.08);
+      border: 1px solid rgba(0, 113, 227, 0.2);
+      color: #005bb5;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    /* ================= COMBO & USER BUS SELECTOR CHECKBOXES ================= */
     .bus-selector-box {
       max-height: 175px;
       overflow-y: auto;
@@ -836,6 +876,78 @@
       cursor: pointer;
     }
 
+    /* ================= ADMIN USER MANAGEMENT STYLES ================= */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      background: #e5e5ea;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .user-manage-card {
+      background: #ffffff;
+      border: 1px solid var(--subtle-border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-manage-info h4 {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .user-manage-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .user-manage-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .role-tag-owner {
+      background: rgba(52, 199, 89, 0.16);
+      color: #167a32;
+    }
+
+    .role-tag-viewer {
+      background: rgba(0, 113, 227, 0.12);
+      color: #005bb5;
+    }
+
     /* ================= MODALS ================= */
     .modal-backdrop {
       position: fixed;
@@ -852,7 +964,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 450px;
+      max-width: 470px;
       max-height: 90vh;
       overflow-y: auto;
       background: var(--glass-strong);
@@ -1007,11 +1119,14 @@
         <div class="section-header">
           <div>
             <h2>Fleet Directory</h2>
-            <p id="fleetSubtitle">Select a bus to view schedule or schedule a single/combo trip</p>
+            <p id="fleetSubtitle">Select a bus to view schedule or availability</p>
           </div>
           <div class="header-btn-group">
             <button type="button" id="frontScheduleTripBtn" class="pill-btn pill-btn-blue hidden" onclick="openMultiTripModal()">
               + Schedule Trip / Combo
+            </button>
+            <button type="button" id="openManageUsersBtn" class="pill-btn hidden" onclick="openManageUsersModal()">
+              Manage Users
             </button>
             <button type="button" id="openAddBusBtn" class="pill-btn pill-btn-dark hidden" onclick="openAddBusModal()">
               + Add New Bus
@@ -1038,6 +1153,10 @@
           </button>
         </div>
 
+        <div id="viewerModeBanner" class="viewer-notice-banner hidden">
+          <strong>Viewer Access Only:</strong> You can check booked (green) and available/free (red) dates for this bus. Customer and trip details are restricted to the bus owner.
+        </div>
+
         <div class="detail-layout">
           <!-- Calendar Card -->
           <div class="glass-panel">
@@ -1057,7 +1176,7 @@
             </div>
 
             <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
-              <span id="selectedDateLabel" style="font-size: 12px; color: var(--text-secondary);">Showing all scheduled trips</span>
+              <span id="selectedDateLabel" style="font-size: 12px; color: var(--text-secondary);">Showing all scheduled dates</span>
               <button type="button" class="pill-btn" style="padding: 4px 10px; font-size: 11px;" onclick="clearDateFilter()">All Dates</button>
             </div>
           </div>
@@ -1065,7 +1184,7 @@
           <!-- Trips List Card -->
           <div class="glass-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-              <h3 style="font-size:16px; font-weight:700;">Scheduled Trips</h3>
+              <h3 id="tripsPanelHeading" style="font-size:16px; font-weight:700;">Scheduled Trips</h3>
               <button type="button" class="pill-btn" style="padding:5px 11px; font-size:12px;" onclick="refreshCurrentBusTrips()">Refresh</button>
             </div>
             <div id="tripsListContainer"></div>
@@ -1186,7 +1305,7 @@
       <form onsubmit="handleMultiTripSubmit(event)">
         <div class="input-group">
           <div class="selector-toolbar">
-            <label style="margin:0;">Select Bus(es) * <span id="selectedBusCountBadge" style="color:var(--blue-apple);">(0 selected)</span></label>
+            <label style="margin:0;">Your Authorized Bus(es) * <span id="selectedBusCountBadge" style="color:var(--blue-apple);">(0 selected)</span></label>
             <button type="button" class="mini-link-btn" onclick="toggleSelectAllBuses()">Select All</button>
           </div>
           <div id="multiBusCheckboxes" class="bus-selector-box"></div>
@@ -1222,8 +1341,99 @@
     </div>
   </div>
 
+  <!-- ==================== 7. MANAGE USERS MODAL (MAIN ADMIN ONLY) ==================== -->
+  <div id="manageUsersModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>User Access Management</h3>
+        <button type="button" class="close-x" onclick="closeModal('manageUsersModal')">&times;</button>
+      </div>
+
+      <div class="tab-bar">
+        <button type="button" id="tabExistingUsers" class="tab-btn active" onclick="switchUserTab('list')">Existing Users</button>
+        <button type="button" id="tabAddUser" class="tab-btn" onclick="switchUserTab('add')">+ Add New User</button>
+      </div>
+
+      <!-- TAB 1: EXISTING USERS LIST -->
+      <div id="userListTab">
+        <div id="adminUsersContainer"></div>
+      </div>
+
+      <!-- TAB 2: ADD NEW USER (DEFAULT: VIEWER) -->
+      <div id="userAddTab" class="hidden">
+        <form onsubmit="handleAdminAddUserSubmit(event)">
+          <div class="input-group">
+            <label>Username *</label>
+            <input type="text" id="adminNewUsername" class="apple-input" placeholder="Enter login username" required />
+          </div>
+          <div class="input-group">
+            <label>Password *</label>
+            <input type="text" id="adminNewPassword" class="apple-input" placeholder="Set login password (min 4 chars)" required />
+          </div>
+          <div class="input-group">
+            <label>Display Name / Phone / Notes</label>
+            <input type="text" id="adminNewProfile" class="apple-input" placeholder="e.g. Rahul | 9876543210" />
+          </div>
+          <div class="input-group">
+            <label>Access Role * (Default: Viewer)</label>
+            <select id="adminNewRole" class="apple-select" onchange="toggleNewUserBusBox()">
+              <option value="viewer" selected>Viewer (View Fleet Availability Only)</option>
+              <option value="owner">Owner (Manage Assigned Buses + View Others)</option>
+            </select>
+          </div>
+
+          <div id="adminNewUserBusWrap" class="input-group hidden">
+            <label>Assign Buses for Owner Access *</label>
+            <div id="adminNewUserBusList" class="bus-selector-box"></div>
+          </div>
+
+          <button type="submit" id="adminCreateUserBtn" class="btn-primary">Create User</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. EDIT SINGLE USER MODAL (MAIN ADMIN ONLY) ==================== -->
+  <div id="editUserModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>Edit User: <span id="editUserTitleName">-</span></h3>
+        <button type="button" class="close-x" onclick="closeModal('editUserModal')">&times;</button>
+      </div>
+
+      <form onsubmit="handleAdminEditUserSubmit(event)">
+        <input type="hidden" id="editTargetUsername" />
+
+        <div class="input-group">
+          <label>Display Name / Phone / Notes</label>
+          <input type="text" id="editUserProfile" class="apple-input" placeholder="Name or contact details" />
+        </div>
+
+        <div class="input-group">
+          <label>Access Role *</label>
+          <select id="editUserRole" class="apple-select" onchange="toggleEditUserBusBox()">
+            <option value="viewer">Viewer (View Fleet Availability Only)</option>
+            <option value="owner">Owner (Manage Assigned Buses + View Others)</option>
+          </select>
+        </div>
+
+        <div id="editUserBusWrap" class="input-group hidden">
+          <label>Assign Buses for Owner Access *</label>
+          <div id="editUserBusList" class="bus-selector-box"></div>
+        </div>
+
+        <div class="input-group">
+          <label>Reset Password (Optional)</label>
+          <input type="text" id="editUserNewPass" class="apple-input" placeholder="Leave blank to keep existing password" />
+        </div>
+
+        <button type="submit" id="adminSaveUserBtn" class="btn-primary">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
   <script>
-    // Cloudflare Worker Proxy URL (നിങ്ങളുടെ Apps Script URL ഇതിനുള്ളിൽ സുരക്ഷിതമായി ഒളിപ്പിച്ചിരിക്കുന്നു)
+    // Cloudflare Worker Proxy URL
     const API_URL = "https://ctp-proxy.concerntourplanets.workers.dev";
     const STORAGE_KEY = "ctp_auth_session_v1";
 
@@ -1236,12 +1446,12 @@
     let selectedDateFilter = null;
     let lockTimerInterval = null;
     let turnstileToken = null;
+    let managedUsersCache = [];
 
     function onTurnstileSuccess(token) {
       turnstileToken = token;
     }
 
-    // ഓരോ ആക്ടിവിറ്റിയിലും അപ്പോഴത്തെ ലൈവ് IP എടുക്കുന്നു
     async function fetchLiveIp() {
       try {
         const res = await fetch("https://api.ipify.org?format=json");
@@ -1259,7 +1469,6 @@
       return "Unknown IP";
     }
 
-    // ഡിവൈസ് സെഷൻ കട്ടാകാതിരിക്കാൻ ഇതിൽ IP ചേർക്കുന്നില്ല (Android (Chrome) എന്ന് മാത്രം നിൽക്കും)
     function getDeviceInfo() {
       const ua = navigator.userAgent;
       let browser = "Browser";
@@ -1303,7 +1512,6 @@
       return str;
     }
 
-    // എല്ലാ ആക്ടിവിറ്റികൾക്കൊപ്പവും ഡിവൈസ് പേരും അപ്പോഴത്തെ ലൈവ് IP-യും Cloudflare Worker വഴി അയക്കുന്നു
     async function callApi(payload) {
       const liveIp = await fetchLiveIp();
       payload.deviceInfo = getDeviceInfo();
@@ -1453,9 +1661,14 @@
       }
     }
 
+    // Owner/Admin-ന് സ്വന്തമായി മാനേജ് ചെയ്യാൻ കഴിയുന്ന ബസ്സുകൾ മാത്രം എടുക്കുന്നു
+    function getOwnedBuses() {
+      return allBuses.filter(b => b.accessLevel === "admin" || b.accessLevel === "owner");
+    }
+
     function updateFrontActionButtons() {
-      const canSchedule = currentUser.role === "admin" || currentUser.role === "owner";
-      if (canSchedule && allBuses.length > 0) {
+      const ownedBuses = getOwnedBuses();
+      if (ownedBuses.length > 0) {
         document.getElementById("frontScheduleTripBtn").classList.remove("hidden");
       } else {
         document.getElementById("frontScheduleTripBtn").classList.add("hidden");
@@ -1463,8 +1676,10 @@
 
       if (currentUser.role === "admin") {
         document.getElementById("openAddBusBtn").classList.remove("hidden");
+        document.getElementById("openManageUsersBtn").classList.remove("hidden");
       } else {
         document.getElementById("openAddBusBtn").classList.add("hidden");
+        document.getElementById("openManageUsersBtn").classList.add("hidden");
       }
     }
 
@@ -1483,26 +1698,48 @@
     function renderBusGrid() {
       const grid = document.getElementById("busGrid");
       if (!allBuses.length) {
-        grid.innerHTML = `<div class="glass-panel empty-state" style="grid-column: 1 / -1;">No buses assigned or added yet. Add a bus to start scheduling trips.</div>`;
+        grid.innerHTML = `<div class="glass-panel empty-state" style="grid-column: 1 / -1;">No buses added in the fleet yet.</div>`;
         return;
       }
 
-      grid.innerHTML = allBuses.map(bus => {
+      // Owner ലോഗിൻ ചെയ്യുമ്പോൾ അയാളുടെ സ്വന്തം ബസ്സുകൾ ആദ്യം കാണിക്കുകയും ബാക്കിയുള്ളവ താഴെ കാണിക്കുകയും ചെയ്യുന്നു
+      const sortedBuses = [...allBuses].sort((a, b) => {
+        const aOwned = (a.accessLevel === "admin" || a.accessLevel === "owner") ? 0 : 1;
+        const bOwned = (b.accessLevel === "admin" || b.accessLevel === "owner") ? 0 : 1;
+        return aOwned - bOwned;
+      });
+
+      grid.innerHTML = sortedBuses.map(bus => {
+        const isManaged = bus.accessLevel === "admin" || bus.accessLevel === "owner";
         const imgSrc = parseDriveImageUrl(bus.photoUrl);
         const mediaHtml = imgSrc
           ? `<img src="${imgSrc}" alt="${bus.busName}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
              <div class="bus-fallback-icon" style="display:none;">${getBusSvg()}<span>${bus.busNumber}</span></div>`
           : `<div class="bus-fallback-icon">${getBusSvg()}<span>Concern Fleet</span></div>`;
 
+        // Owner-ക്ക് സ്വന്തം ബസ്സിൽ "My Bus" എന്നും, മറ്റു ബസ്സുകളിൽ "View Only" എന്നും ബാഡ്ജ് കാണിക്കുന്നു
+        let accessChipHtml = "";
+        if (currentUser.role === "owner") {
+          accessChipHtml = isManaged
+            ? `<span class="bus-access-chip chip-owner">My Bus</span>`
+            : `<span class="bus-access-chip chip-viewer">View Only</span>`;
+        } else if (currentUser.role === "viewer") {
+          accessChipHtml = `<span class="bus-access-chip chip-viewer">View Only</span>`;
+        }
+
         const adminControls = currentUser.role === "admin"
           ? `<button type="button" class="btn-card-icon" title="Copy Secret ID" onclick="copySecretId('${bus.secretId}')">ID</button>
              <button type="button" class="btn-card-icon btn-card-danger" title="Delete Bus" onclick="deleteBus('${bus.secretId}', '${bus.busName}')">&times;</button>`
           : "";
 
+        const openBtnLabel = isManaged ? "Manage Trips & Calendar" : "Check Availability";
+        const openBtnClass = isManaged ? "btn-card-open" : "btn-card-open viewer-mode-btn";
+
         return `
           <div class="bus-card">
             <div class="bus-media">
               ${mediaHtml}
+              ${accessChipHtml}
               <span class="bus-reg-chip">${bus.busNumber}</span>
             </div>
             <div class="bus-body">
@@ -1514,7 +1751,7 @@
                 </div>
               </div>
               <div class="bus-card-actions">
-                <button type="button" class="btn-card-open" onclick="openBusDetail('${bus.secretId}')">View Trips &amp; Calendar</button>
+                <button type="button" class="${openBtnClass}" onclick="openBusDetail('${bus.secretId}')">${openBtnLabel}</button>
                 ${adminControls}
               </div>
             </div>
@@ -1546,16 +1783,22 @@
       selectedBus = allBuses.find(b => b.secretId === secretId);
       if (!selectedBus) return;
 
+      const isManaged = selectedBus.accessLevel === "admin" || selectedBus.accessLevel === "owner";
+
       document.getElementById("fleetSection").classList.add("hidden");
       document.getElementById("busDetailSection").classList.remove("hidden");
 
       document.getElementById("detailBusName").textContent = selectedBus.busName;
       document.getElementById("detailBusMeta").textContent = `${selectedBus.busNumber} • Owner: ${selectedBus.ownerName || "Concern Fleet"}`;
 
-      if (currentUser.role === "admin" || currentUser.role === "owner") {
+      if (isManaged) {
         document.getElementById("openAddTripBtn").classList.remove("hidden");
+        document.getElementById("viewerModeBanner").classList.add("hidden");
+        document.getElementById("tripsPanelHeading").textContent = "Scheduled Trips";
       } else {
         document.getElementById("openAddTripBtn").classList.add("hidden");
+        document.getElementById("viewerModeBanner").classList.remove("hidden");
+        document.getElementById("tripsPanelHeading").textContent = "Booked Dates (Availability)";
       }
 
       selectedDateFilter = null;
@@ -1566,7 +1809,7 @@
     async function refreshCurrentBusTrips() {
       if (!selectedBus) return;
       const container = document.getElementById("tripsListContainer");
-      container.innerHTML = `<div class="empty-state">Loading trips...</div>`;
+      container.innerHTML = `<div class="empty-state">Loading schedule...</div>`;
 
       const res = await callApi({
         action: "getTrips",
@@ -1634,23 +1877,36 @@
 
     function clearDateFilter() {
       selectedDateFilter = null;
-      document.getElementById("selectedDateLabel").textContent = "Showing all scheduled trips";
+      document.getElementById("selectedDateLabel").textContent = "Showing all scheduled dates";
       renderCalendar();
       renderTripsList();
     }
 
     function renderTripsList() {
       const container = document.getElementById("tripsListContainer");
+      const isManaged = selectedBus && (selectedBus.accessLevel === "admin" || selectedBus.accessLevel === "owner");
       const filtered = selectedDateFilter
         ? currentBusTrips.filter(t => t.tripDate === selectedDateFilter)
         : currentBusTrips;
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="empty-state">No trips scheduled for this selection.</div>`;
+        container.innerHTML = `<div class="empty-state">${selectedDateFilter ? "Bus is FREE (No trips) on this date." : "No trips scheduled yet."}</div>`;
         return;
       }
 
-      const canEdit = currentUser.role === "admin" || currentUser.role === "owner";
+      // Viewer ആക്സസ് മാത്രമുള്ള ബസ്സിൽ തീയതിയും "Booked" സ്റ്റാറ്റസും മാത്രം കാണിക്കുന്നു
+      if (!isManaged) {
+        container.innerHTML = filtered.map(trip => `
+          <div class="trip-item">
+            <div>
+              <span class="trip-date-pill">${trip.tripDate}</span>
+              <div class="trip-route" style="color:#167a32;">Booked / Not Available</div>
+              <div class="trip-sub">Trip details are hidden under Viewer access.</div>
+            </div>
+          </div>
+        `).join("");
+        return;
+      }
 
       container.innerHTML = filtered.map(trip => {
         const isCombo = trip.tripId.startsWith("CMB-") || (trip.notes && trip.notes.startsWith("[COMBO:"));
@@ -1667,21 +1923,22 @@
                 ${trip.notes ? `<br />Note: ${trip.notes}` : ""}
               </div>
             </div>
-            ${canEdit ? `<button type="button" class="btn-card-icon btn-card-danger" onclick="deleteTrip('${trip.tripId}')">&times;</button>` : ""}
+            <button type="button" class="btn-card-icon btn-card-danger" onclick="deleteTrip('${trip.tripId}')">&times;</button>
           </div>
         `;
       }).join("");
     }
 
-    /* ================= FRONT PAGE MULTI-BUS / COMBO MODAL ================= */
+    /* ================= FRONT PAGE MULTI-BUS / COMBO MODAL (ONLY OWNED BUSES) ================= */
     function openMultiTripModal() {
-      if (!allBuses.length) {
-        alert("No buses available to schedule.");
+      const ownedBuses = getOwnedBuses();
+      if (!ownedBuses.length) {
+        alert("You do not have Owner access to any bus.");
         return;
       }
 
       const box = document.getElementById("multiBusCheckboxes");
-      box.innerHTML = allBuses.map(bus => `
+      box.innerHTML = ownedBuses.map(bus => `
         <label class="bus-check-item">
           <div class="bus-check-left">
             <input type="checkbox" class="combo-bus-cb" value="${bus.secretId}" onchange="updateSelectedBusCount()" />
@@ -1716,7 +1973,7 @@
       e.preventDefault();
       const selectedIds = Array.from(document.querySelectorAll(".combo-bus-cb:checked")).map(cb => cb.value);
       if (!selectedIds.length) {
-        alert("Please select at least one bus.");
+        alert("Please select at least one of your buses.");
         return;
       }
 
@@ -1748,6 +2005,261 @@
       } finally {
         btn.disabled = false;
         btn.textContent = "Confirm & Schedule Trip";
+      }
+    }
+
+    /* ================= MAIN ADMIN: USER MANAGEMENT FUNCTIONS ================= */
+    async function openManageUsersModal() {
+      if (currentUser.role !== "admin") return;
+      switchUserTab("list");
+      document.getElementById("manageUsersModal").classList.remove("hidden");
+      await loadManagedUsers();
+    }
+
+    function switchUserTab(tab) {
+      const listTab = document.getElementById("userListTab");
+      const addTab = document.getElementById("userAddTab");
+      const btnList = document.getElementById("tabExistingUsers");
+      const btnAdd = document.getElementById("tabAddUser");
+
+      if (tab === "add") {
+        listTab.classList.add("hidden");
+        addTab.classList.remove("hidden");
+        btnList.classList.remove("active");
+        btnAdd.classList.add("active");
+
+        // പുതിയ യൂസർ ആഡ് ചെയ്യുമ്പോൾ ഡിഫോൾട്ട് ആയി Viewer സെറ്റ് ചെയ്യുന്നു
+        document.getElementById("adminNewRole").value = "viewer";
+        toggleNewUserBusBox();
+        renderUserBusCheckboxes("adminNewUserBusList", []);
+      } else {
+        addTab.classList.add("hidden");
+        listTab.classList.remove("hidden");
+        btnAdd.classList.remove("active");
+        btnList.classList.add("active");
+      }
+    }
+
+    function toggleNewUserBusBox() {
+      const role = document.getElementById("adminNewRole").value;
+      const wrap = document.getElementById("adminNewUserBusWrap");
+      if (role === "owner") {
+        wrap.classList.remove("hidden");
+      } else {
+        wrap.classList.add("hidden");
+      }
+    }
+
+    function toggleEditUserBusBox() {
+      const role = document.getElementById("editUserRole").value;
+      const wrap = document.getElementById("editUserBusWrap");
+      if (role === "owner") {
+        wrap.classList.remove("hidden");
+      } else {
+        wrap.classList.add("hidden");
+      }
+    }
+
+    function renderUserBusCheckboxes(containerId, preselectedIds) {
+      const container = document.getElementById(containerId);
+      if (!allBuses.length) {
+        container.innerHTML = `<div style="padding:10px; font-size:12px; color:var(--text-secondary);">No buses available in fleet yet.</div>`;
+        return;
+      }
+      const selectedSet = new Set(preselectedIds.map(id => id.trim()));
+      container.innerHTML = allBuses.map(bus => `
+        <label class="bus-check-item">
+          <div class="bus-check-left">
+            <input type="checkbox" class="user-bus-cb" value="${bus.secretId}" ${selectedSet.has(bus.secretId) ? "checked" : ""} />
+            <span class="bus-check-title">${bus.busName}</span>
+          </div>
+          <span class="bus-check-reg">${bus.busNumber}</span>
+        </label>
+      `).join("");
+    }
+
+    async function loadManagedUsers() {
+      const container = document.getElementById("adminUsersContainer");
+      container.innerHTML = `<div class="empty-state">Loading users...</div>`;
+
+      const res = await callApi({
+        action: "getUsers",
+        username: currentUser.username,
+        token: authToken
+      });
+
+      if (res.status !== "success") {
+        container.innerHTML = `<div class="empty-state">${res.message || "Failed to load users."}</div>`;
+        return;
+      }
+
+      managedUsersCache = res.users || [];
+      if (!managedUsersCache.length) {
+        container.innerHTML = `<div class="empty-state">No Viewer or Owner users added yet. Click "+ Add New User" above to create one.</div>`;
+        return;
+      }
+
+      const busNameMap = {};
+      allBuses.forEach(b => { busNameMap[b.secretId] = b.busName; });
+
+      container.innerHTML = managedUsersCache.map(u => {
+        const isOwner = u.role === "owner";
+        const badgeClass = isOwner ? "role-tag-owner" : "role-tag-viewer";
+        let assignedText = "View Fleet Availability Only";
+        if (isOwner) {
+          if (u.allowedBuses.toUpperCase() === "ALL") {
+            assignedText = "Owner Access: All Buses";
+          } else {
+            const ids = u.allowedBuses.split(",").map(s => s.trim()).filter(Boolean);
+            const names = ids.map(id => busNameMap[id] || id);
+            assignedText = names.length ? `Owner Buses: ${names.join(", ")}` : "Owner (No buses assigned)";
+          }
+        }
+
+        return `
+          <div class="user-manage-card">
+            <div class="user-manage-info">
+              <h4>
+                <span>${u.username}</span>
+                <span class="role-badge ${badgeClass}">${u.role}</span>
+              </h4>
+              <div class="user-manage-sub">
+                ${u.profile ? `${u.profile}<br />` : ""}
+                <strong>${assignedText}</strong> &bull; Devices: ${u.activeDeviceCount}/3
+              </div>
+            </div>
+            <div class="user-manage-actions">
+              <button type="button" class="btn-card-icon" onclick="openEditUserModal('${u.username}')">Edit</button>
+              <button type="button" class="btn-card-icon btn-card-danger" onclick="deleteManagedUser('${u.username}')">&times;</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function handleAdminAddUserSubmit(e) {
+      e.preventDefault();
+      const newUsername = document.getElementById("adminNewUsername").value.trim();
+      const newPassword = document.getElementById("adminNewPassword").value.trim();
+      const newProfile = document.getElementById("adminNewProfile").value.trim();
+      const newRole = document.getElementById("adminNewRole").value;
+
+      let allowedBuses = [];
+      if (newRole === "owner") {
+        allowedBuses = Array.from(document.querySelectorAll("#adminNewUserBusList .user-bus-cb:checked")).map(cb => cb.value);
+        if (!allowedBuses.length) {
+          alert("Please select at least one bus for Owner access.");
+          return;
+        }
+      }
+
+      const btn = document.getElementById("adminCreateUserBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating User...";
+
+      try {
+        const res = await callApi({
+          action: "addUser",
+          username: currentUser.username,
+          token: authToken,
+          newUsername: newUsername,
+          newPassword: newPassword,
+          newProfile: newProfile,
+          newRole: newRole,
+          allowedBuses: allowedBuses
+        });
+
+        if (res.status === "success") {
+          alert(res.message);
+          e.target.reset();
+          switchUserTab("list");
+          await loadManagedUsers();
+        } else {
+          alert(res.message || "Could not create user.");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create User";
+      }
+    }
+
+    function openEditUserModal(targetUsername) {
+      const userObj = managedUsersCache.find(u => u.username === targetUsername);
+      if (!userObj) return;
+
+      document.getElementById("editUserTitleName").textContent = userObj.username;
+      document.getElementById("editTargetUsername").value = userObj.username;
+      document.getElementById("editUserProfile").value = userObj.profile || "";
+      document.getElementById("editUserNewPass").value = "";
+
+      const roleVal = (userObj.role === "owner") ? "owner" : "viewer";
+      document.getElementById("editUserRole").value = roleVal;
+      toggleEditUserBusBox();
+
+      const existingIds = userObj.allowedBuses ? userObj.allowedBuses.split(",").map(s => s.trim()).filter(Boolean) : [];
+      renderUserBusCheckboxes("editUserBusList", existingIds);
+
+      document.getElementById("editUserModal").classList.remove("hidden");
+    }
+
+    async function handleAdminEditUserSubmit(e) {
+      e.preventDefault();
+      const targetUsername = document.getElementById("editTargetUsername").value;
+      const newProfile = document.getElementById("editUserProfile").value.trim();
+      const newRole = document.getElementById("editUserRole").value;
+      const resetPassword = document.getElementById("editUserNewPass").value.trim();
+
+      let allowedBuses = [];
+      if (newRole === "owner") {
+        allowedBuses = Array.from(document.querySelectorAll("#editUserBusList .user-bus-cb:checked")).map(cb => cb.value);
+        if (!allowedBuses.length) {
+          alert("Please select at least one bus for Owner access.");
+          return;
+        }
+      }
+
+      const btn = document.getElementById("adminSaveUserBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving Changes...";
+
+      try {
+        const res = await callApi({
+          action: "updateUser",
+          username: currentUser.username,
+          token: authToken,
+          targetUsername: targetUsername,
+          newProfile: newProfile,
+          newRole: newRole,
+          allowedBuses: allowedBuses,
+          resetPassword: resetPassword
+        });
+
+        if (res.status === "success") {
+          alert(res.message);
+          closeModal("editUserModal");
+          await loadManagedUsers();
+        } else {
+          alert(res.message || "Failed to update user.");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Changes";
+      }
+    }
+
+    async function deleteManagedUser(targetUsername) {
+      if (!confirm(`Are you sure you want to permanently remove user "${targetUsername}"? They will be logged out immediately.`)) return;
+      const res = await callApi({
+        action: "deleteUser",
+        username: currentUser.username,
+        token: authToken,
+        targetUsername: targetUsername
+      });
+
+      if (res.status === "success") {
+        await loadManagedUsers();
+      } else {
+        alert(res.message || "Failed to remove user.");
       }
     }
 
