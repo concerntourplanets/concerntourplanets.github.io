@@ -55,24 +55,10 @@
       pointer-events: none;
       opacity: 0.55;
     }
-    .orb-1 {
-      width: 380px;
-      height: 380px;
-      background: #d2d7df;
-      top: -100px;
-      left: -80px;
-    }
-    .orb-2 {
-      width: 340px;
-      height: 340px;
-      background: #dfe4ec;
-      bottom: -80px;
-      right: -60px;
-    }
+    .orb-1 { width: 380px; height: 380px; background: #d2d7df; top: -100px; left: -80px; }
+    .orb-2 { width: 340px; height: 340px; background: #dfe4ec; bottom: -80px; right: -60px; }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     /* ================= INITIAL BUFFERING / SPLASH SCREEN ================= */
     #bootLoaderView {
@@ -87,10 +73,9 @@
       animation: fadeIn 0.25s ease;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .loader-logo-wrap {
       width: 84px;
@@ -102,13 +87,7 @@
       border: 2px solid #fff;
       margin-bottom: 22px;
     }
-
-    .loader-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .loader-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .apple-ring-spinner {
       width: 28px;
@@ -119,13 +98,7 @@
       animation: spin 0.75s linear infinite;
       margin-bottom: 12px;
     }
-
-    .loader-text {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      letter-spacing: 0.01em;
-    }
+    .loader-text { font-size: 13px; font-weight: 500; color: var(--text-secondary); letter-spacing: 0.01em; }
 
     /* ================= LOGIN VIEW ================= */
     #loginView {
@@ -150,11 +123,6 @@
       animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     .brand-logo-wrap {
       width: 88px;
       height: 88px;
@@ -168,32 +136,12 @@
       align-items: center;
       justify-content: center;
     }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .brand-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .login-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+    .login-tagline { font-size: 13px; color: var(--text-secondary); margin-bottom: 26px; }
 
-    .login-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-
-    .login-tagline {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 26px;
-    }
-
-    .input-group {
-      text-align: left;
-      margin-bottom: 14px;
-    }
-
+    .input-group { text-align: left; margin-bottom: 14px; }
     .input-group label {
       display: block;
       font-size: 12px;
@@ -214,17 +162,13 @@
       outline: none;
       transition: all 0.2s ease;
     }
-
     .apple-input:focus, .apple-select:focus {
       border-color: var(--accent-black);
       background: #ffffff;
       box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.08);
     }
 
-    .password-wrap {
-      position: relative;
-    }
-
+    .password-wrap { position: relative; }
     .toggle-pass {
       position: absolute;
       right: 12px;
@@ -256,16 +200,8 @@
       justify-content: center;
       gap: 8px;
     }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .alert-box {
       margin-top: 14px;
@@ -275,18 +211,9 @@
       line-height: 1.4;
       text-align: left;
     }
-
-    .alert-error {
-      background: rgba(255, 59, 48, 0.1);
-      color: #c92a22;
-      border: 1px solid rgba(255, 59, 48, 0.22);
-    }
-
-    .alert-warning {
-      background: rgba(255, 149, 0, 0.12);
-      color: #b26800;
-      border: 1px solid rgba(255, 149, 0, 0.25);
-    }
+    .alert-error { background: rgba(255, 59, 48, 0.1); color: #c92a22; border: 1px solid rgba(255, 59, 48, 0.22); }
+    .alert-warning { background: rgba(255, 149, 0, 0.12); color: #b26800; border: 1px solid rgba(255, 149, 0, 0.25); }
+    .alert-success { background: rgba(52, 199, 89, 0.14); color: #167a32; border: 1px solid rgba(52, 199, 89, 0.3); }
 
     .login-footer {
       margin-top: 24px;
@@ -297,7 +224,7 @@
       line-height: 1.5;
     }
 
-    /* ================= APP SHELL (POST-LOGIN) ================= */
+    /* ================= APP SHELL ================= */
     #appView {
       flex: 1;
       display: flex;
@@ -316,7 +243,6 @@
       border-bottom: 1px solid var(--subtle-border);
       padding: 12px 20px;
     }
-
     .nav-inner {
       max-width: 1140px;
       margin: 0 auto;
@@ -325,40 +251,11 @@
       justify-content: space-between;
       gap: 12px;
     }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .nav-logo {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--subtle-border);
-      background: #111;
-    }
-
-    .nav-title-group h1 {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .nav-title-group span {
-      font-size: 11px;
-      color: var(--text-secondary);
-      display: block;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .nav-logo { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--subtle-border); background: #111; }
+    .nav-title-group h1 { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+    .nav-title-group span { font-size: 11px; color: var(--text-secondary); display: block; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
 
     .pill-btn {
       padding: 9px 15px;
@@ -374,37 +271,14 @@
       gap: 6px;
       transition: all 0.2s ease;
     }
+    .pill-btn:hover { background: #f2f2f7; }
+    .pill-btn-dark { background: var(--accent-black); color: #ffffff; border-color: var(--accent-black); }
+    .pill-btn-dark:hover { background: var(--accent-hover); }
+    .pill-btn-blue { background: var(--blue-apple); color: #ffffff; border-color: var(--blue-apple); }
+    .pill-btn-blue:hover { background: #0062c4; }
+    .pill-btn-danger { color: var(--danger); border-color: rgba(255, 59, 48, 0.3); }
 
-    .pill-btn:hover {
-      background: #f2f2f7;
-    }
-
-    .pill-btn-dark {
-      background: var(--accent-black);
-      color: #ffffff;
-      border-color: var(--accent-black);
-    }
-
-    .pill-btn-dark:hover {
-      background: var(--accent-hover);
-    }
-
-    .pill-btn-blue {
-      background: var(--blue-apple);
-      color: #ffffff;
-      border-color: var(--blue-apple);
-    }
-
-    .pill-btn-blue:hover {
-      background: #0062c4;
-    }
-
-    .header-btn-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .header-btn-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .role-badge {
       font-size: 11px;
@@ -423,7 +297,6 @@
       padding: 24px 20px 60px;
       flex: 1;
     }
-
     .section-header {
       display: flex;
       align-items: center;
@@ -432,26 +305,11 @@
       gap: 12px;
       margin-bottom: 20px;
     }
-
-    .section-header h2 {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .section-header p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
+    .section-header h2 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .section-header p { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
 
     /* ================= BUS CARDS GRID ================= */
-    .bus-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
-    }
-
+    .bus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
     .bus-card {
       background: var(--glass-bg);
       backdrop-filter: blur(20px);
@@ -464,11 +322,7 @@
       display: flex;
       flex-direction: column;
     }
-
-    .bus-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-    }
+    .bus-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
 
     .bus-media {
       height: 165px;
@@ -479,147 +333,43 @@
       position: relative;
       overflow: hidden;
     }
-
-    .bus-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .bus-fallback-icon {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: rgba(255, 255, 255, 0.85);
-      gap: 6px;
-    }
-
-    .bus-fallback-icon svg {
-      width: 46px;
-      height: 46px;
-    }
-
-    .bus-fallback-icon span {
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.7;
-    }
+    .bus-media img { width: 100%; height: 100%; object-fit: cover; }
+    .bus-fallback-icon { display: flex; flex-direction: column; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.85); gap: 6px; }
+    .bus-fallback-icon svg { width: 46px; height: 46px; }
+    .bus-fallback-icon span { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.7; }
 
     .bus-reg-chip {
-      position: absolute;
-      bottom: 10px;
-      left: 12px;
-      background: rgba(0, 0, 0, 0.72);
-      backdrop-filter: blur(8px);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      letter-spacing: 0.03em;
+      position: absolute; bottom: 10px; left: 12px;
+      background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px);
+      color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; letter-spacing: 0.03em;
     }
-
     .bus-access-chip {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      backdrop-filter: blur(8px);
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
+      position: absolute; top: 10px; right: 10px;
+      backdrop-filter: blur(8px); font-size: 10px; font-weight: 700; text-transform: uppercase;
+      padding: 4px 9px; border-radius: 999px; letter-spacing: 0.04em;
     }
+    .chip-owner { background: rgba(52, 199, 89, 0.9); color: #fff; }
+    .chip-viewer { background: rgba(28, 28, 30, 0.78); color: #f2f2f7; border: 1px solid rgba(255, 255, 255, 0.25); }
 
-    .chip-owner {
-      background: rgba(52, 199, 89, 0.9);
-      color: #fff;
-    }
-
-    .chip-viewer {
-      background: rgba(28, 28, 30, 0.78);
-      color: #f2f2f7;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .bus-body {
-      padding: 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .bus-name {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .bus-meta {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
-    .bus-card-actions {
-      display: flex;
-      gap: 8px;
-    }
-
+    .bus-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .bus-name { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .bus-meta { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px; }
+    .bus-card-actions { display: flex; gap: 8px; }
     .btn-card-open {
-      flex: 1;
-      padding: 10px 14px;
-      border: none;
-      border-radius: 10px;
-      background: var(--accent-black);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      flex: 1; padding: 10px 14px; border: none; border-radius: 10px;
+      background: var(--accent-black); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer;
     }
-
-    .btn-card-open.viewer-mode-btn {
-      background: #e5e5ea;
-      color: var(--text-primary);
-    }
-
+    .btn-card-open.viewer-mode-btn { background: #e5e5ea; color: var(--text-primary); }
     .btn-card-icon {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--subtle-border);
-      background: #fff;
-      color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--subtle-border);
+      background: #fff; color: var(--text-primary); font-size: 13px; font-weight: 600; cursor: pointer;
     }
+    .btn-card-danger { color: var(--danger); }
 
-    .btn-card-danger {
-      color: var(--danger);
-    }
-
-    /* ================= BUS DETAIL & CALENDAR VIEW ================= */
-    .back-bar {
-      margin-bottom: 16px;
-    }
-
-    .detail-layout {
-      display: grid;
-      grid-template-columns: 360px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .detail-layout {
-        grid-template-columns: 1fr;
-      }
-    }
+    /* ================= DETAIL & CALENDAR ================= */
+    .back-bar { margin-bottom: 16px; }
+    .detail-layout { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .detail-layout { grid-template-columns: 1fr; } }
 
     .glass-panel {
       background: var(--glass-bg);
@@ -631,411 +381,111 @@
       padding: 20px;
     }
 
-    /* Apple Style Calendar */
-    .cal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .cal-header h3 {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .cal-nav-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--subtle-border);
-      background: #fff;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
-    }
-
-    .cal-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-    }
-
+    .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .cal-header h3 { font-size: 16px; font-weight: 700; }
+    .cal-nav-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--subtle-border); background: #fff; cursor: pointer; font-weight: 700; }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+    .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
     .cal-day {
-      aspect-ratio: 1;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-      cursor: pointer;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.15s ease, filter 0.15s ease;
+      aspect-ratio: 1; border-radius: 10px; border: 1px solid transparent; background: transparent;
+      font-size: 13px; font-weight: 600; color: var(--text-primary); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: transform 0.15s ease, filter 0.15s ease;
     }
+    .cal-day.has-trip { background: rgba(52, 199, 89, 0.22); color: #167a32; border-color: rgba(52, 199, 89, 0.45); font-weight: 700; }
+    .cal-day.no-trip { background: rgba(255, 59, 48, 0.14); color: #c92a22; border-color: rgba(255, 59, 48, 0.28); }
+    .cal-day:hover:not(.empty) { filter: brightness(0.94); transform: scale(1.04); }
+    .cal-day.today { box-shadow: inset 0 0 0 2px var(--blue-apple); }
+    .cal-day.selected { background: var(--accent-black) !important; color: #ffffff !important; border-color: var(--accent-black) !important; font-weight: 700; }
 
-    .cal-day.has-trip {
-      background: rgba(52, 199, 89, 0.22);
-      color: #167a32;
-      border-color: rgba(52, 199, 89, 0.45);
-      font-weight: 700;
-    }
-
-    .cal-day.no-trip {
-      background: rgba(255, 59, 48, 0.14);
-      color: #c92a22;
-      border-color: rgba(255, 59, 48, 0.28);
-    }
-
-    .cal-day:hover:not(.empty) {
-      filter: brightness(0.94);
-      transform: scale(1.04);
-    }
-
-    .cal-day.today {
-      box-shadow: inset 0 0 0 2px var(--blue-apple);
-    }
-
-    .cal-day.selected {
-      background: var(--accent-black) !important;
-      color: #ffffff !important;
-      border-color: var(--accent-black) !important;
-      font-weight: 700;
-    }
-
-    .cal-legend {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--subtle-border);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .legend-box {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-    }
-
-    .legend-green {
-      background: rgba(52, 199, 89, 0.35);
-      border: 1px solid rgba(52, 199, 89, 0.6);
-    }
-
-    .legend-red {
-      background: rgba(255, 59, 48, 0.24);
-      border: 1px solid rgba(255, 59, 48, 0.45);
-    }
+    .cal-legend { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--subtle-border); font-size: 11px; font-weight: 600; color: var(--text-secondary); }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .legend-box { width: 11px; height: 11px; border-radius: 3px; }
+    .legend-green { background: rgba(52, 199, 89, 0.35); border: 1px solid rgba(52, 199, 89, 0.6); }
+    .legend-red { background: rgba(255, 59, 48, 0.24); border: 1px solid rgba(255, 59, 48, 0.45); }
 
     .trip-item {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--subtle-border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      background: rgba(255, 255, 255, 0.85); border: 1px solid var(--subtle-border);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
     }
-
-    .trip-date-pill {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      background: #1d1d1f;
-      color: #fff;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-bottom: 6px;
-    }
-
-    .combo-pill {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 700;
-      background: var(--blue-apple);
-      color: #fff;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-left: 6px;
-      margin-bottom: 6px;
-      letter-spacing: 0.03em;
-    }
-
-    .trip-route {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .trip-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
+    .trip-date-pill { display: inline-block; font-size: 11px; font-weight: 700; background: #1d1d1f; color: #fff; padding: 3px 9px; border-radius: 6px; margin-bottom: 6px; }
+    .combo-pill { display: inline-block; font-size: 10px; font-weight: 700; background: var(--blue-apple); color: #fff; padding: 3px 8px; border-radius: 6px; margin-left: 6px; margin-bottom: 6px; }
+    .trip-route { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .trip-sub { font-size: 13px; color: var(--text-secondary); line-height: 1.45; }
 
     .viewer-notice-banner {
-      background: rgba(0, 113, 227, 0.08);
-      border: 1px solid rgba(0, 113, 227, 0.2);
-      color: #005bb5;
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      line-height: 1.45;
+      background: rgba(0, 113, 227, 0.08); border: 1px solid rgba(0, 113, 227, 0.2);
+      color: #005bb5; padding: 12px 14px; border-radius: 12px; font-size: 13px; margin-bottom: 14px; line-height: 1.45;
     }
 
-    /* ================= COMBO & USER BUS SELECTOR CHECKBOXES ================= */
-    .bus-selector-box {
-      max-height: 175px;
-      overflow-y: auto;
-      border: 1px solid var(--subtle-border);
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.92);
-      padding: 6px;
-    }
+    /* ================= SELECTORS & TABS ================= */
+    .bus-selector-box { max-height: 175px; overflow-y: auto; border: 1px solid var(--subtle-border); border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.92); padding: 6px; }
+    .bus-check-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 10px; border-radius: 9px; cursor: pointer; }
+    .bus-check-item:hover { background: #f2f2f7; }
+    .bus-check-left { display: flex; align-items: center; gap: 10px; }
+    .bus-check-left input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--accent-black); cursor: pointer; }
+    .bus-check-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .bus-check-reg { font-size: 11px; font-weight: 600; color: var(--text-secondary); background: #e5e5ea; padding: 2px 7px; border-radius: 6px; }
+    .selector-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .mini-link-btn { background: none; border: none; color: var(--blue-apple); font-size: 12px; font-weight: 600; cursor: pointer; }
 
-    .bus-check-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 10px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .bus-check-item:hover {
-      background: #f2f2f7;
-    }
-
-    .bus-check-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .bus-check-left input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--accent-black);
-      cursor: pointer;
-    }
-
-    .bus-check-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .bus-check-reg {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: #e5e5ea;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-
-    .selector-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .mini-link-btn {
-      background: none;
-      border: none;
-      color: var(--blue-apple);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* ================= ADMIN USER MANAGEMENT STYLES ================= */
-    .tab-bar {
-      display: flex;
-      gap: 6px;
-      background: #e5e5ea;
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 8px 10px;
-      border: none;
-      border-radius: 9px;
-      background: transparent;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: #ffffff;
-      color: var(--text-primary);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-    }
+    .tab-bar { display: flex; gap: 6px; background: #e5e5ea; padding: 4px; border-radius: 12px; margin-bottom: 16px; }
+    .tab-btn { flex: 1; padding: 8px 10px; border: none; border-radius: 9px; background: transparent; font-size: 13px; font-weight: 600; color: var(--text-secondary); cursor: pointer; transition: all 0.2s ease; }
+    .tab-btn.active { background: #ffffff; color: var(--text-primary); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
 
     .user-manage-card {
-      background: #ffffff;
-      border: 1px solid var(--subtle-border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      background: #ffffff; border: 1px solid var(--subtle-border); border-radius: 14px;
+      padding: 13px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
+    .user-manage-info h4 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .user-manage-sub { font-size: 12px; color: var(--text-secondary); margin-top: 3px; line-height: 1.4; }
+    .user-manage-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
-    .user-manage-info h4 {
-      font-size: 15px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .role-tag-owner { background: rgba(52, 199, 89, 0.16); color: #167a32; }
+    .role-tag-viewer { background: rgba(0, 113, 227, 0.12); color: #005bb5; }
+    .role-tag-locked { background: rgba(255, 59, 48, 0.16); color: #c92a22; }
 
-    .user-manage-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-      line-height: 1.4;
+    /* ================= LOGS & BLOCKED ITEMS ================= */
+    .log-date-group-header {
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--blue-apple); background: rgba(0, 113, 227, 0.08);
+      padding: 6px 12px; border-radius: 8px; margin: 14px 0 8px;
     }
+    .log-row {
+      background: #fff; border: 1px solid var(--subtle-border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 8px; font-size: 12px; line-height: 1.45;
+    }
+    .log-row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 8px; }
+    .log-action-pill { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #1d1d1f; color: #fff; }
+    .log-time { font-size: 11px; color: var(--text-secondary); font-weight: 500; }
 
-    .user-manage-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
+    .blocked-card {
+      background: #fff; border: 1px solid rgba(255, 59, 48, 0.25); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-
-    .role-tag-owner {
-      background: rgba(52, 199, 89, 0.16);
-      color: #167a32;
-    }
-
-    .role-tag-viewer {
-      background: rgba(0, 113, 227, 0.12);
-      color: #005bb5;
-    }
+    .blocked-title { font-size: 14px; font-weight: 700; color: #c92a22; word-break: break-all; }
+    .blocked-meta { font-size: 12px; color: var(--text-secondary); margin-top: 3px; line-height: 1.35; }
 
     /* ================= MODALS ================= */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.38);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px;
     }
-
     .modal-card {
-      width: 100%;
-      max-width: 470px;
-      max-height: 90vh;
-      overflow-y: auto;
-      background: var(--glass-strong);
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      padding: 24px;
-      animation: fadeUp 0.25s ease;
+      width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+      background: var(--glass-strong); border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 24px; animation: fadeUp 0.25s ease;
     }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-top h3 { font-size: 18px; font-weight: 700; }
+    .close-x { width: 30px; height: 30px; border-radius: 50%; border: none; background: rgba(0, 0, 0, 0.07); font-size: 16px; cursor: pointer; }
 
-    .modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
+    .device-row { padding: 10px 12px; border-radius: 10px; background: #f5f5f7; margin-bottom: 8px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .current-tag { background: var(--success); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
 
-    .modal-top h3 {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .close-x {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(0, 0, 0, 0.07);
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .device-row {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #f5f5f7;
-      margin-bottom: 8px;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .current-tag {
-      background: var(--success);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .spinner {
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--text-secondary);
-      font-size: 14px;
-    }
+    .spinner { width: 16px; height: 16px; border: 2px solid rgba(255, 255, 255, 0.35); border-top-color: #ffffff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--text-secondary); font-size: 14px; }
   </style>
 </head>
 <body>
@@ -1043,7 +493,7 @@
   <div class="ambient-orb orb-1"></div>
   <div class="ambient-orb orb-2"></div>
 
-  <!-- ==================== 0. INITIAL BUFFERING SCREEN ==================== -->
+  <!-- ==================== 0. INITIAL BOOT LOADER ==================== -->
   <div id="bootLoaderView">
     <div class="loader-logo-wrap">
       <img src="logo.jpg" alt="Concern Tour Planners" />
@@ -1052,7 +502,7 @@
     <div class="loader-text">Loading Concern Tour Planners...</div>
   </div>
 
-  <!-- ==================== 1. LOGIN SCREEN (HIDDEN INITIALLY) ==================== -->
+  <!-- ==================== 1. LOGIN SCREEN ==================== -->
   <div id="loginView" class="hidden">
     <div class="login-card">
       <div class="brand-logo-wrap">
@@ -1061,6 +511,7 @@
       <h1 class="login-title">Concern Tour Planners</h1>
       <p class="login-tagline">Your Dream Is Our Destination</p>
 
+      <!-- Step 1: Username & Password -->
       <form id="loginForm" onsubmit="handleLoginSubmit(event)">
         <div class="input-group">
           <label for="loginUsername">Username</label>
@@ -1071,15 +522,35 @@
           <label for="loginPassword">Password</label>
           <div class="password-wrap">
             <input type="password" id="loginPassword" class="apple-input" placeholder="Enter your password" autocomplete="current-password" required />
-            <button type="button" class="toggle-pass" onclick="togglePasswordVisibility()">Show</button>
+            <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('loginPassword', this)">Show</button>
           </div>
         </div>
 
-        <!-- Invisible Cloudflare Turnstile Widget -->
+        <!-- Cloudflare Turnstile Widget -->
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAGlq3BrtPr9HiEI-" data-callback="onTurnstileSuccess" data-theme="light"></div>
 
         <button type="submit" id="loginBtn" class="btn-primary">
           <span id="loginBtnText">Sign In</span>
+        </button>
+      </form>
+
+      <!-- Step 2: Admin 2-Step Secret Code -->
+      <form id="twoStepForm" class="hidden" onsubmit="handleTwoStepSubmit(event)">
+        <div class="alert-box alert-warning" style="margin-top:0; margin-bottom:14px;">
+          <strong>Admin 2-Step Verification:</strong> Enter your secret code to continue.
+        </div>
+        <div class="input-group">
+          <label for="twoStepCodeInput">Secret Code</label>
+          <div class="password-wrap">
+            <input type="password" id="twoStepCodeInput" class="apple-input" placeholder="Enter Admin secret code" autocomplete="one-time-code" required />
+            <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('twoStepCodeInput', this)">Show</button>
+          </div>
+        </div>
+        <button type="submit" id="twoStepBtn" class="btn-primary">
+          <span id="twoStepBtnText">Verify &amp; Sign In</span>
+        </button>
+        <button type="button" class="pill-btn" style="width:100%; justify-content:center; margin-top:8px;" onclick="cancelTwoStep()">
+          Back to Login
         </button>
       </form>
 
@@ -1125,6 +596,12 @@
             <button type="button" id="frontScheduleTripBtn" class="pill-btn pill-btn-blue hidden" onclick="openMultiTripModal()">
               + Schedule Trip / Combo
             </button>
+            <button type="button" id="openLogsBtn" class="pill-btn hidden" onclick="openLogsModal()">
+              Logs
+            </button>
+            <button type="button" id="openBlockedBtn" class="pill-btn pill-btn-danger hidden" onclick="openBlockedModal()">
+              Blocked IPs
+            </button>
             <button type="button" id="openManageUsersBtn" class="pill-btn hidden" onclick="openManageUsersModal()">
               Manage Users
             </button>
@@ -1158,7 +635,6 @@
         </div>
 
         <div class="detail-layout">
-          <!-- Calendar Card -->
           <div class="glass-panel">
             <div class="cal-header">
               <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)">&lsaquo;</button>
@@ -1181,7 +657,6 @@
             </div>
           </div>
 
-          <!-- Trips List Card -->
           <div class="glass-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
               <h3 id="tripsPanelHeading" style="font-size:16px; font-weight:700;">Scheduled Trips</h3>
@@ -1194,7 +669,7 @@
     </main>
   </div>
 
-  <!-- ==================== 3. PROFILE & DEVICE MANAGER MODAL ==================== -->
+  <!-- ==================== 3. PROFILE & SECURITY MODAL ==================== -->
   <div id="profileModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-top">
@@ -1212,6 +687,12 @@
       <div id="activeDevicesList" style="margin-bottom:18px;"></div>
 
       <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="pill-btn" style="width:100%; justify-content:center; padding:12px;" onclick="closeModal('profileModal'); openSetNewPasswordModal(false);">
+          Change Password
+        </button>
+        <button type="button" id="profChangeSecretBtn" class="pill-btn hidden" style="width:100%; justify-content:center; padding:12px;" onclick="closeModal('profileModal'); openSetupSecretCodeModal();">
+          Update 2-Step Secret Code
+        </button>
         <button type="button" class="btn-primary" onclick="logoutCurrentDevice()">Sign Out This Device</button>
         <button type="button" class="pill-btn" style="width:100%; justify-content:center; color:var(--danger); padding:12px;" onclick="logoutAllDevices()">
           Sign Out From All Devices
@@ -1220,14 +701,89 @@
     </div>
   </div>
 
-  <!-- ==================== 4. ADD BUS MODAL (ADMIN ONLY) ==================== -->
+  <!-- ==================== 4. ADMIN SETUP 2-STEP SECRET CODE MODAL ==================== -->
+  <div id="setupSecretCodeModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>Admin 2-Step Secret Code</h3>
+      </div>
+      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px; line-height:1.45;">
+        Set a secret code for your Admin account. This code will be required along with your password when logging in from new devices.
+      </p>
+      <form onsubmit="handleSetSecretCodeSubmit(event)">
+        <div class="input-group">
+          <label>New Secret Code (min 4 characters) *</label>
+          <input type="text" id="newSecretCodeInput" class="apple-input" placeholder="Enter a strong secret code" minlength="4" required />
+        </div>
+        <button type="submit" id="saveSecretCodeBtn" class="btn-primary">Save Secret Code</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 5. SET NEW PASSWORD POPUP (AUTO-LOGIN / OPTIONAL) ==================== -->
+  <div id="setNewPasswordModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3>Set New Password</h3>
+        <button type="button" class="close-x" id="closeSetPassBtn" onclick="closeModal('setNewPasswordModal')">&times;</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px; line-height:1.45;">
+        You can update your password now to keep your account secure.
+      </p>
+      <form onsubmit="handleChangeOwnPasswordSubmit(event)">
+        <div class="input-group">
+          <label>New Password (min 4 characters) *</label>
+          <div class="password-wrap">
+            <input type="password" id="ownNewPasswordInput" class="apple-input" placeholder="Enter new password" minlength="4" required />
+            <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('ownNewPasswordInput', this)">Show</button>
+          </div>
+        </div>
+        <button type="submit" id="saveOwnPassBtn" class="btn-primary">Update Password</button>
+        <button type="button" id="skipOwnPassBtn" class="pill-btn" style="width:100%; justify-content:center; margin-top:8px;" onclick="closeModal('setNewPasswordModal')">
+          Skip for Now
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 6. ADMIN: LOGS MODAL ==================== -->
+  <div id="logsModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:640px;">
+      <div class="modal-top">
+        <h3>Activity Logs</h3>
+        <button type="button" class="close-x" onclick="closeModal('logsModal')">&times;</button>
+      </div>
+      <div class="tab-bar">
+        <button type="button" id="tabLogsToday" class="tab-btn active" onclick="loadLogs('today')">Today (Full)</button>
+        <button type="button" id="tabLogsFull" class="tab-btn" onclick="loadLogs('full')">Full View (By Date)</button>
+      </div>
+      <div id="logsContainer" style="max-height:58vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. ADMIN: BLOCKED IPS & DEVICES MODAL ==================== -->
+  <div id="blockedModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-top">
+        <h3>Blocked IPs &amp; Devices</h3>
+        <button type="button" class="close-x" onclick="closeModal('blockedModal')">&times;</button>
+      </div>
+      <div class="tab-bar">
+        <button type="button" id="tabBlockedIps" class="tab-btn active" onclick="switchBlockedTab('ips')">Blocked IPs</button>
+        <button type="button" id="tabBlockedDevices" class="tab-btn" onclick="switchBlockedTab('devices')">Blocked Devices</button>
+      </div>
+      <div id="blockedIpsContainer" style="max-height:55vh; overflow-y:auto;"></div>
+      <div id="blockedDevicesContainer" class="hidden" style="max-height:55vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. ADD BUS MODAL (ADMIN) ==================== -->
   <div id="addBusModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-top">
         <h3>Add New Bus</h3>
         <button type="button" class="close-x" onclick="closeModal('addBusModal')">&times;</button>
       </div>
-
       <form onsubmit="handleAddBusSubmit(event)">
         <div class="input-group">
           <label>Bus Name *</label>
@@ -1249,20 +805,18 @@
           <label>Google Drive Photo Link (Optional)</label>
           <input type="text" id="newBusPhoto" class="apple-input" placeholder="Leave blank for default bus symbol" />
         </div>
-
-        <button type="submit" id="saveBusBtn" class="btn-primary">Create Bus &amp; Trip Sheet</button>
+        <button type="submit" id="saveBusBtn" class="btn-primary">Create Bus</button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== 5. SINGLE BUS ADD TRIP MODAL ==================== -->
+  <!-- ==================== 9. SINGLE BUS ADD TRIP MODAL ==================== -->
   <div id="addTripModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-top">
         <h3>Schedule New Trip</h3>
         <button type="button" class="close-x" onclick="closeModal('addTripModal')">&times;</button>
       </div>
-
       <form onsubmit="handleAddTripSubmit(event)">
         <div class="input-group">
           <label>Trip Date *</label>
@@ -1288,20 +842,18 @@
           <label>Notes / Package Details</label>
           <input type="text" id="tripNotesInput" class="apple-input" placeholder="Pickup point, days, or special notes" />
         </div>
-
         <button type="submit" id="saveTripBtn" class="btn-primary">Save Trip</button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== 6. FRONT PAGE MULTI-BUS / COMBO TRIP MODAL ==================== -->
+  <!-- ==================== 10. MULTI-BUS / COMBO TRIP MODAL ==================== -->
   <div id="multiTripModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-top">
         <h3>Schedule Trip (Single / Combo)</h3>
         <button type="button" class="close-x" onclick="closeModal('multiTripModal')">&times;</button>
       </div>
-
       <form onsubmit="handleMultiTripSubmit(event)">
         <div class="input-group">
           <div class="selector-toolbar">
@@ -1310,7 +862,6 @@
           </div>
           <div id="multiBusCheckboxes" class="bus-selector-box"></div>
         </div>
-
         <div class="input-group">
           <label>Trip Date *</label>
           <input type="date" id="multiTripDate" class="apple-input" required />
@@ -1321,7 +872,7 @@
         </div>
         <div class="input-group">
           <label>Destination / Route *</label>
-          <input type="text" id="multiTripRoute" class="apple-input" placeholder="e.g. Munnar - Vagamon College Combo Trip" required />
+          <input type="text" id="multiTripRoute" class="apple-input" placeholder="e.g. Munnar - Vagamon Combo Trip" required />
         </div>
         <div class="input-group">
           <label>Booked By / Party Name</label>
@@ -1335,31 +886,23 @@
           <label>Notes / Package Details</label>
           <input type="text" id="multiTripNotes" class="apple-input" placeholder="Pickup point, days, or special notes" />
         </div>
-
         <button type="submit" id="saveMultiTripBtn" class="btn-primary">Confirm &amp; Schedule Trip</button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== 7. MANAGE USERS MODAL (MAIN ADMIN ONLY) ==================== -->
+  <!-- ==================== 11. MANAGE USERS MODAL (ADMIN) ==================== -->
   <div id="manageUsersModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-top">
         <h3>User Access Management</h3>
         <button type="button" class="close-x" onclick="closeModal('manageUsersModal')">&times;</button>
       </div>
-
       <div class="tab-bar">
         <button type="button" id="tabExistingUsers" class="tab-btn active" onclick="switchUserTab('list')">Existing Users</button>
         <button type="button" id="tabAddUser" class="tab-btn" onclick="switchUserTab('add')">+ Add New User</button>
       </div>
-
-      <!-- TAB 1: EXISTING USERS LIST -->
-      <div id="userListTab">
-        <div id="adminUsersContainer"></div>
-      </div>
-
-      <!-- TAB 2: ADD NEW USER (DEFAULT: VIEWER) -->
+      <div id="userListTab"><div id="adminUsersContainer"></div></div>
       <div id="userAddTab" class="hidden">
         <form onsubmit="handleAdminAddUserSubmit(event)">
           <div class="input-group">
@@ -1368,47 +911,42 @@
           </div>
           <div class="input-group">
             <label>Password *</label>
-            <input type="text" id="adminNewPassword" class="apple-input" placeholder="Set login password (min 4 chars)" required />
+            <input type="text" id="adminNewPassword" class="apple-input" placeholder="Set login password (min 4 chars)" minlength="4" required />
           </div>
           <div class="input-group">
             <label>Display Name / Phone / Notes</label>
             <input type="text" id="adminNewProfile" class="apple-input" placeholder="e.g. Rahul | 9876543210" />
           </div>
           <div class="input-group">
-            <label>Access Role * (Default: Viewer)</label>
+            <label>Access Role *</label>
             <select id="adminNewRole" class="apple-select" onchange="toggleNewUserBusBox()">
               <option value="viewer" selected>Viewer (View Fleet Availability Only)</option>
               <option value="owner">Owner (Manage Assigned Buses + View Others)</option>
             </select>
           </div>
-
           <div id="adminNewUserBusWrap" class="input-group hidden">
             <label>Assign Buses for Owner Access *</label>
             <div id="adminNewUserBusList" class="bus-selector-box"></div>
           </div>
-
           <button type="submit" id="adminCreateUserBtn" class="btn-primary">Create User</button>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 8. EDIT SINGLE USER MODAL (MAIN ADMIN ONLY) ==================== -->
+  <!-- ==================== 12. EDIT SINGLE USER MODAL (ADMIN) ==================== -->
   <div id="editUserModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-top">
         <h3>Edit User: <span id="editUserTitleName">-</span></h3>
         <button type="button" class="close-x" onclick="closeModal('editUserModal')">&times;</button>
       </div>
-
       <form onsubmit="handleAdminEditUserSubmit(event)">
         <input type="hidden" id="editTargetUsername" />
-
         <div class="input-group">
           <label>Display Name / Phone / Notes</label>
           <input type="text" id="editUserProfile" class="apple-input" placeholder="Name or contact details" />
         </div>
-
         <div class="input-group">
           <label>Access Role *</label>
           <select id="editUserRole" class="apple-select" onchange="toggleEditUserBusBox()">
@@ -1416,26 +954,23 @@
             <option value="owner">Owner (Manage Assigned Buses + View Others)</option>
           </select>
         </div>
-
         <div id="editUserBusWrap" class="input-group hidden">
           <label>Assign Buses for Owner Access *</label>
           <div id="editUserBusList" class="bus-selector-box"></div>
         </div>
-
         <div class="input-group">
           <label>Reset Password (Optional)</label>
           <input type="text" id="editUserNewPass" class="apple-input" placeholder="Leave blank to keep existing password" />
         </div>
-
         <button type="submit" id="adminSaveUserBtn" class="btn-primary">Save Changes</button>
       </form>
     </div>
   </div>
 
   <script>
-    // Cloudflare Worker Proxy URL
     const API_URL = "https://ctp-proxy.concerntourplanets.workers.dev";
     const STORAGE_KEY = "ctp_auth_session_v1";
+    const DEVICE_ID_KEY = "ctp_device_uid_v1";
 
     let currentUser = null;
     let authToken = null;
@@ -1444,12 +979,37 @@
     let currentBusTrips = [];
     let currentCalDate = new Date();
     let selectedDateFilter = null;
-    let lockTimerInterval = null;
     let turnstileToken = null;
     let managedUsersCache = [];
+    let pendingAdminCreds = null; // Stores username/password temporarily during 2-Step verification
+
+    // XSS Protection: Escape any dynamic text before injecting into innerHTML
+    function escapeHtml(value) {
+      if (value === null || value === undefined) return "";
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeJsStr(value) {
+      if (value === null || value === undefined) return "";
+      return String(value).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
 
     function onTurnstileSuccess(token) {
       turnstileToken = token;
+    }
+
+    function getStoredDeviceId() {
+      let devId = localStorage.getItem(DEVICE_ID_KEY);
+      if (!devId) {
+        devId = "DEV-" + (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now());
+        localStorage.setItem(DEVICE_ID_KEY, devId);
+      }
+      return devId;
     }
 
     async function fetchLiveIp() {
@@ -1458,15 +1018,9 @@
         const data = await res.json();
         if (data && data.ip) return data.ip;
       } catch (e) {
-        try {
-          const resFallback = await fetch("https://api64.ipify.org?format=json");
-          const dataFallback = await resFallback.json();
-          if (dataFallback && dataFallback.ip) return dataFallback.ip;
-        } catch (err) {
-          return "Unknown IP";
-        }
+        return "";
       }
-      return "Unknown IP";
+      return "";
     }
 
     function getDeviceInfo() {
@@ -1488,41 +1042,43 @@
 
     function parseDriveImageUrl(url) {
       if (!url) return "";
-      const clean = url.trim();
+      const clean = String(url).trim();
       const matchFile = clean.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (matchFile && matchFile[1]) {
-        return `https://lh3.googleusercontent.com/d/${matchFile[1]}`;
-      }
+      if (matchFile && matchFile[1]) return `https://lh3.googleusercontent.com/d/${matchFile[1]}`;
       const matchIdParam = clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      if (matchIdParam && matchIdParam[1]) {
-        return `https://lh3.googleusercontent.com/d/${matchIdParam[1]}`;
-      }
-      return clean;
+      if (matchIdParam && matchIdParam[1]) return `https://lh3.googleusercontent.com/d/${matchIdParam[1]}`;
+      if (/^https?:\/\//i.test(clean)) return clean;
+      return "";
     }
 
     function formatTripTime(rawTime) {
       if (!rawTime) return "";
-      const str = String(rawTime).trim();
-      if (str.includes("GMT") || str.includes("1899") || str.includes("T")) {
-        const d = new Date(str);
-        if (!isNaN(d.getTime())) {
-          return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
-        }
-      }
-      return str;
+      return String(rawTime).trim();
     }
 
     async function callApi(payload) {
       const liveIp = await fetchLiveIp();
+      const devId = getStoredDeviceId();
       payload.deviceInfo = getDeviceInfo();
       payload.ipAddress = liveIp;
+      payload.deviceId = devId;
 
       const response = await fetch(API_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Device-Id": devId
+        },
         body: JSON.stringify(payload)
       });
-      return await response.json();
+
+      const data = await response.json();
+      // If server flagged this device as blocked, persist the ID locally as well
+      if (data && data.blockedDeviceId) {
+        localStorage.setItem(DEVICE_ID_KEY, data.blockedDeviceId);
+      }
+      return data;
     }
 
     function showLoginScreen() {
@@ -1546,7 +1102,7 @@
             if (res.status === "success") {
               currentUser = res.user;
               allBuses = res.buses || [];
-              enterApp();
+              enterApp(true); // isAutoLogin = true
               return;
             } else {
               localStorage.removeItem(STORAGE_KEY);
@@ -1559,9 +1115,8 @@
       showLoginScreen();
     });
 
-    function togglePasswordVisibility() {
-      const inp = document.getElementById("loginPassword");
-      const btn = document.querySelector(".toggle-pass");
+    function togglePasswordVisibility(inputId, btn) {
+      const inp = document.getElementById(inputId);
       if (inp.type === "password") {
         inp.type = "text";
         btn.textContent = "Hide";
@@ -1578,26 +1133,8 @@
       box.classList.remove("hidden");
     }
 
-    function startLockCountdown(seconds) {
-      if (lockTimerInterval) clearInterval(lockTimerInterval);
-      const btn = document.getElementById("loginBtn");
-      const btnText = document.getElementById("loginBtnText");
-      let rem = seconds;
-      btn.disabled = true;
-
-      const tick = () => {
-        if (rem <= 0) {
-          clearInterval(lockTimerInterval);
-          btn.disabled = false;
-          btnText.textContent = "Sign In";
-          document.getElementById("loginAlert").classList.add("hidden");
-          return;
-        }
-        btnText.textContent = `Locked (${rem}s)`;
-        rem--;
-      };
-      tick();
-      lockTimerInterval = setInterval(tick, 1000);
+    function hideLoginAlert() {
+      document.getElementById("loginAlert").classList.add("hidden");
     }
 
     async function handleLoginSubmit(e) {
@@ -1612,7 +1149,7 @@
         return;
       }
 
-      document.getElementById("loginAlert").classList.add("hidden");
+      hideLoginAlert();
       btn.disabled = true;
       btnText.innerHTML = `<span class="spinner"></span> Signing In...`;
 
@@ -1624,13 +1161,33 @@
           turnstileToken: turnstileToken
         });
 
+        if (res.status === "require_two_step") {
+          pendingAdminCreds = { username, password };
+          document.getElementById("loginForm").classList.add("hidden");
+          document.getElementById("twoStepForm").classList.remove("hidden");
+          document.getElementById("twoStepCodeInput").value = "";
+          document.getElementById("twoStepCodeInput").focus();
+          btn.disabled = false;
+          btnText.textContent = "Sign In";
+          return;
+        }
+
+        if (res.status === "setup_two_step") {
+          authToken = res.token;
+          currentUser = res.user;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ username: currentUser.username, token: authToken }));
+          const dashRes = await callApi({ action: "getDashboardData", username: currentUser.username, token: authToken });
+          allBuses = dashRes.buses || [];
+          if (dashRes.user) currentUser = dashRes.user;
+          enterApp(false);
+          openSetupSecretCodeModal();
+          return;
+        }
+
         if (res.status === "success") {
           authToken = res.token;
           currentUser = res.user;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            username: currentUser.username,
-            token: authToken
-          }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ username: currentUser.username, token: authToken }));
 
           const dashRes = await callApi({
             action: "getDashboardData",
@@ -1639,12 +1196,7 @@
           });
           allBuses = dashRes.buses || [];
           if (dashRes.user) currentUser = dashRes.user;
-          enterApp();
-        } else if (res.status === "locked") {
-          showLoginAlert(res.message, "locked");
-          startLockCountdown(res.remainingSeconds || 30);
-          if (window.turnstile) turnstile.reset();
-          turnstileToken = null;
+          enterApp(false);
         } else {
           showLoginAlert(res.message || "Authentication failed.", "error");
           btn.disabled = false;
@@ -1661,29 +1213,80 @@
       }
     }
 
-    // Owner/Admin-ന് സ്വന്തമായി മാനേജ് ചെയ്യാൻ കഴിയുന്ന ബസ്സുകൾ മാത്രം എടുക്കുന്നു
+    async function handleTwoStepSubmit(e) {
+      e.preventDefault();
+      if (!pendingAdminCreds) {
+        cancelTwoStep();
+        return;
+      }
+      const secretCode = document.getElementById("twoStepCodeInput").value.trim();
+      const btn = document.getElementById("twoStepBtn");
+      const btnText = document.getElementById("twoStepBtnText");
+
+      hideLoginAlert();
+      btn.disabled = true;
+      btnText.innerHTML = `<span class="spinner"></span> Verifying...`;
+
+      try {
+        const res = await callApi({
+          action: "verifyTwoStep",
+          username: pendingAdminCreds.username,
+          password: pendingAdminCreds.password,
+          secretCode: secretCode
+        });
+
+        if (res.status === "success") {
+          pendingAdminCreds = null;
+          authToken = res.token;
+          currentUser = res.user;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ username: currentUser.username, token: authToken }));
+
+          const dashRes = await callApi({
+            action: "getDashboardData",
+            username: currentUser.username,
+            token: authToken
+          });
+          allBuses = dashRes.buses || [];
+          if (dashRes.user) currentUser = dashRes.user;
+          enterApp(false);
+        } else {
+          showLoginAlert(res.message || "Something went wrong.", "error");
+          btn.disabled = false;
+          btnText.textContent = "Verify & Sign In";
+        }
+      } catch (err) {
+        showLoginAlert("Network error. Please try again.", "error");
+        btn.disabled = false;
+        btnText.textContent = "Verify & Sign In";
+      }
+    }
+
+    function cancelTwoStep() {
+      pendingAdminCreds = null;
+      document.getElementById("twoStepForm").classList.add("hidden");
+      document.getElementById("loginForm").classList.remove("hidden");
+      hideLoginAlert();
+      if (window.turnstile) turnstile.reset();
+      turnstileToken = null;
+    }
+
     function getOwnedBuses() {
       return allBuses.filter(b => b.accessLevel === "admin" || b.accessLevel === "owner");
     }
 
     function updateFrontActionButtons() {
       const ownedBuses = getOwnedBuses();
-      if (ownedBuses.length > 0) {
-        document.getElementById("frontScheduleTripBtn").classList.remove("hidden");
-      } else {
-        document.getElementById("frontScheduleTripBtn").classList.add("hidden");
-      }
+      document.getElementById("frontScheduleTripBtn").classList.toggle("hidden", ownedBuses.length === 0);
 
-      if (currentUser.role === "admin") {
-        document.getElementById("openAddBusBtn").classList.remove("hidden");
-        document.getElementById("openManageUsersBtn").classList.remove("hidden");
-      } else {
-        document.getElementById("openAddBusBtn").classList.add("hidden");
-        document.getElementById("openManageUsersBtn").classList.add("hidden");
-      }
+      const isAdmin = currentUser && currentUser.role === "admin";
+      document.getElementById("openAddBusBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("openManageUsersBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("openLogsBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("openBlockedBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("profChangeSecretBtn").classList.toggle("hidden", !isAdmin);
     }
 
-    function enterApp() {
+    function enterApp(isAutoLogin) {
       document.getElementById("bootLoaderView").classList.add("hidden");
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("appView").classList.remove("hidden");
@@ -1693,8 +1296,86 @@
 
       updateFrontActionButtons();
       renderBusGrid();
+
+      // Prompt Admin to set 2-Step Secret Code if not configured
+      if (currentUser.role === "admin" && !currentUser.hasSecretCode) {
+        openSetupSecretCodeModal();
+      } else if (currentUser.mustChangePassword) {
+        // Mandatory password change popup if flagged by Admin
+        openSetNewPasswordModal(true);
+      } else if (isAutoLogin && currentUser.role !== "admin") {
+        // Optional popup for regular users on auto-login
+        openSetNewPasswordModal(false);
+      }
     }
 
+    function openSetupSecretCodeModal() {
+      document.getElementById("newSecretCodeInput").value = "";
+      document.getElementById("setupSecretCodeModal").classList.remove("hidden");
+    }
+
+    async function handleSetSecretCodeSubmit(e) {
+      e.preventDefault();
+      const secretCode = document.getElementById("newSecretCodeInput").value.trim();
+      const btn = document.getElementById("saveSecretCodeBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      try {
+        const res = await callApi({
+          action: "setSecretCode",
+          username: currentUser.username,
+          token: authToken,
+          secretCode: secretCode
+        });
+        if (res.status === "success") {
+          currentUser.hasSecretCode = true;
+          alert(res.message);
+          closeModal("setupSecretCodeModal");
+        } else {
+          alert(res.message || "Failed to save secret code.");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save Secret Code";
+      }
+    }
+
+    function openSetNewPasswordModal(force = false) {
+      document.getElementById("ownNewPasswordInput").value = "";
+      document.getElementById("closeSetPassBtn").classList.toggle("hidden", force);
+      document.getElementById("skipOwnPassBtn").classList.toggle("hidden", force);
+      document.getElementById("setNewPasswordModal").classList.remove("hidden");
+    }
+
+    async function handleChangeOwnPasswordSubmit(e) {
+      e.preventDefault();
+      const newPassword = document.getElementById("ownNewPasswordInput").value.trim();
+      const btn = document.getElementById("saveOwnPassBtn");
+      btn.disabled = true;
+      btn.textContent = "Updating...";
+
+      try {
+        const res = await callApi({
+          action: "changeOwnPassword",
+          username: currentUser.username,
+          token: authToken,
+          newPassword: newPassword
+        });
+        if (res.status === "success") {
+          currentUser.mustChangePassword = false;
+          alert(res.message);
+          closeModal("setNewPasswordModal");
+        } else {
+          alert(res.message || "Failed to update password.");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Update Password";
+      }
+    }
+
+    /* ================= FLEET & BUSES ================= */
     function renderBusGrid() {
       const grid = document.getElementById("busGrid");
       if (!allBuses.length) {
@@ -1702,7 +1383,6 @@
         return;
       }
 
-      // Owner ലോഗിൻ ചെയ്യുമ്പോൾ അയാളുടെ സ്വന്തം ബസ്സുകൾ ആദ്യം കാണിക്കുകയും ബാക്കിയുള്ളവ താഴെ കാണിക്കുകയും ചെയ്യുന്നു
       const sortedBuses = [...allBuses].sort((a, b) => {
         const aOwned = (a.accessLevel === "admin" || a.accessLevel === "owner") ? 0 : 1;
         const bOwned = (b.accessLevel === "admin" || b.accessLevel === "owner") ? 0 : 1;
@@ -1711,13 +1391,18 @@
 
       grid.innerHTML = sortedBuses.map(bus => {
         const isManaged = bus.accessLevel === "admin" || bus.accessLevel === "owner";
+        const safeName = escapeHtml(bus.busName);
+        const safeNum = escapeHtml(bus.busNumber);
+        const safeOwner = escapeHtml(bus.ownerName || "Concern Fleet");
+        const safeContact = escapeHtml(bus.contactNumber || "-");
+        const safeId = escapeJsStr(bus.secretId);
         const imgSrc = parseDriveImageUrl(bus.photoUrl);
+
         const mediaHtml = imgSrc
-          ? `<img src="${imgSrc}" alt="${bus.busName}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-             <div class="bus-fallback-icon" style="display:none;">${getBusSvg()}<span>${bus.busNumber}</span></div>`
+          ? `<img src="${escapeHtml(imgSrc)}" alt="${safeName}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+             <div class="bus-fallback-icon" style="display:none;">${getBusSvg()}<span>${safeNum}</span></div>`
           : `<div class="bus-fallback-icon">${getBusSvg()}<span>Concern Fleet</span></div>`;
 
-        // Owner-ക്ക് സ്വന്തം ബസ്സിൽ "My Bus" എന്നും, മറ്റു ബസ്സുകളിൽ "View Only" എന്നും ബാഡ്ജ് കാണിക്കുന്നു
         let accessChipHtml = "";
         if (currentUser.role === "owner") {
           accessChipHtml = isManaged
@@ -1728,8 +1413,8 @@
         }
 
         const adminControls = currentUser.role === "admin"
-          ? `<button type="button" class="btn-card-icon" title="Copy Secret ID" onclick="copySecretId('${bus.secretId}')">ID</button>
-             <button type="button" class="btn-card-icon btn-card-danger" title="Delete Bus" onclick="deleteBus('${bus.secretId}', '${bus.busName}')">&times;</button>`
+          ? `<button type="button" class="btn-card-icon" title="Copy Secret ID" onclick="copySecretId('${safeId}')">ID</button>
+             <button type="button" class="btn-card-icon btn-card-danger" title="Delete Bus" onclick="deleteBus('${safeId}', '${escapeJsStr(bus.busName)}')">&times;</button>`
           : "";
 
         const openBtnLabel = isManaged ? "Manage Trips & Calendar" : "Check Availability";
@@ -1740,18 +1425,18 @@
             <div class="bus-media">
               ${mediaHtml}
               ${accessChipHtml}
-              <span class="bus-reg-chip">${bus.busNumber}</span>
+              <span class="bus-reg-chip">${safeNum}</span>
             </div>
             <div class="bus-body">
               <div>
-                <div class="bus-name">${bus.busName}</div>
+                <div class="bus-name">${safeName}</div>
                 <div class="bus-meta">
-                  Owner: <strong>${bus.ownerName || "Concern Fleet"}</strong><br />
-                  Contact: ${bus.contactNumber || "-"}
+                  Owner: <strong>${safeOwner}</strong><br />
+                  Contact: ${safeContact}
                 </div>
               </div>
               <div class="bus-card-actions">
-                <button type="button" class="${openBtnClass}" onclick="openBusDetail('${bus.secretId}')">${openBtnLabel}</button>
+                <button type="button" class="${openBtnClass}" onclick="openBusDetail('${safeId}')">${openBtnLabel}</button>
                 ${adminControls}
               </div>
             </div>
@@ -1791,15 +1476,9 @@
       document.getElementById("detailBusName").textContent = selectedBus.busName;
       document.getElementById("detailBusMeta").textContent = `${selectedBus.busNumber} • Owner: ${selectedBus.ownerName || "Concern Fleet"}`;
 
-      if (isManaged) {
-        document.getElementById("openAddTripBtn").classList.remove("hidden");
-        document.getElementById("viewerModeBanner").classList.add("hidden");
-        document.getElementById("tripsPanelHeading").textContent = "Scheduled Trips";
-      } else {
-        document.getElementById("openAddTripBtn").classList.add("hidden");
-        document.getElementById("viewerModeBanner").classList.remove("hidden");
-        document.getElementById("tripsPanelHeading").textContent = "Booked Dates (Availability)";
-      }
+      document.getElementById("openAddTripBtn").classList.toggle("hidden", !isManaged);
+      document.getElementById("viewerModeBanner").classList.toggle("hidden", isManaged);
+      document.getElementById("tripsPanelHeading").textContent = isManaged ? "Scheduled Trips" : "Booked Dates (Availability)";
 
       selectedDateFilter = null;
       currentCalDate = new Date();
@@ -1845,9 +1524,7 @@
       const tripDatesSet = new Set(currentBusTrips.map(t => t.tripDate));
 
       let html = "";
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-day empty"></div>`;
-      }
+      for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
 
       for (let d = 1; d <= daysInMonth; d++) {
         const mm = String(month + 1).padStart(2, "0");
@@ -1894,12 +1571,11 @@
         return;
       }
 
-      // Viewer ആക്സസ് മാത്രമുള്ള ബസ്സിൽ തീയതിയും "Booked" സ്റ്റാറ്റസും മാത്രം കാണിക്കുന്നു
       if (!isManaged) {
         container.innerHTML = filtered.map(trip => `
           <div class="trip-item">
             <div>
-              <span class="trip-date-pill">${trip.tripDate}</span>
+              <span class="trip-date-pill">${escapeHtml(trip.tripDate)}</span>
               <div class="trip-route" style="color:#167a32;">Booked / Not Available</div>
               <div class="trip-sub">Trip details are hidden under Viewer access.</div>
             </div>
@@ -1909,42 +1585,193 @@
       }
 
       container.innerHTML = filtered.map(trip => {
-        const isCombo = trip.tripId.startsWith("CMB-") || (trip.notes && trip.notes.startsWith("[COMBO:"));
+        const isCombo = String(trip.tripId).startsWith("CMB-") || (trip.notes && String(trip.notes).startsWith("[COMBO:"));
         const cleanTime = formatTripTime(trip.tripTime);
         return `
           <div class="trip-item">
             <div>
-              <span class="trip-date-pill">${trip.tripDate}${cleanTime ? " • " + cleanTime : ""}</span>
+              <span class="trip-date-pill">${escapeHtml(trip.tripDate)}${cleanTime ? " • " + escapeHtml(cleanTime) : ""}</span>
               ${isCombo ? `<span class="combo-pill">COMBO</span>` : ""}
-              <div class="trip-route">${trip.route}</div>
+              <div class="trip-route">${escapeHtml(trip.route)}</div>
               <div class="trip-sub">
-                ${trip.bookedBy ? `Booked By: <strong>${trip.bookedBy}</strong> ` : ""}
-                ${trip.contactNumber ? `(${trip.contactNumber})` : ""}
-                ${trip.notes ? `<br />Note: ${trip.notes}` : ""}
+                ${trip.bookedBy ? `Booked By: <strong>${escapeHtml(trip.bookedBy)}</strong> ` : ""}
+                ${trip.contactNumber ? `(${escapeHtml(trip.contactNumber)})` : ""}
+                ${trip.notes ? `<br />Note: ${escapeHtml(trip.notes)}` : ""}
               </div>
             </div>
-            <button type="button" class="btn-card-icon btn-card-danger" onclick="deleteTrip('${trip.tripId}')">&times;</button>
+            <button type="button" class="btn-card-icon btn-card-danger" onclick="deleteTrip('${escapeJsStr(trip.tripId)}')">&times;</button>
           </div>
         `;
       }).join("");
     }
 
-    /* ================= FRONT PAGE MULTI-BUS / COMBO MODAL (ONLY OWNED BUSES) ================= */
-    function openMultiTripModal() {
-      const ownedBuses = getOwnedBuses();
-      if (!ownedBuses.length) {
-        alert("You do not have Owner access to any bus.");
+    /* ================= ADMIN: LOGS ================= */
+    async function openLogsModal() {
+      if (!currentUser || currentUser.role !== "admin") return;
+      document.getElementById("logsModal").classList.remove("hidden");
+      await loadLogs("today");
+    }
+
+    async function loadLogs(mode) {
+      document.getElementById("tabLogsToday").classList.toggle("active", mode === "today");
+      document.getElementById("tabLogsFull").classList.toggle("active", mode === "full");
+
+      const container = document.getElementById("logsContainer");
+      container.innerHTML = `<div class="empty-state">Loading logs...</div>`;
+
+      const res = await callApi({
+        action: "getLogs",
+        username: currentUser.username,
+        token: authToken,
+        mode: mode
+      });
+
+      if (res.status !== "success") {
+        container.innerHTML = `<div class="empty-state">${escapeHtml(res.message || "Failed to load logs.")}</div>`;
         return;
       }
 
-      const box = document.getElementById("multiBusCheckboxes");
-      box.innerHTML = ownedBuses.map(bus => `
+      const logs = res.logs || [];
+      if (!logs.length) {
+        container.innerHTML = `<div class="empty-state">${mode === "today" ? "No activity logged today yet." : "No logs found."}</div>`;
+        return;
+      }
+
+      if (mode === "today") {
+        container.innerHTML = logs.map(renderLogRow).join("");
+      } else {
+        // Group logs by log_date (Newest date first)
+        const grouped = {};
+        logs.forEach(l => {
+          const d = l.log_date || "Unknown Date";
+          if (!grouped[d]) grouped[d] = [];
+          grouped[d].push(l);
+        });
+
+        let html = "";
+        Object.keys(grouped).sort((a, b) => b.localeCompare(a)).forEach(dateKey => {
+          html += `<div class="log-date-group-header">${escapeHtml(dateKey)} (${grouped[dateKey].length})</div>`;
+          html += grouped[dateKey].map(renderLogRow).join("");
+        });
+        container.innerHTML = html;
+      }
+    }
+
+    function renderLogRow(l) {
+      return `
+        <div class="log-row">
+          <div class="log-row-top">
+            <div>
+              <span class="log-action-pill">${escapeHtml(l.action)}</span>
+              <strong style="margin-left:6px;">${escapeHtml(l.username)}</strong>
+            </div>
+            <span class="log-time">${escapeHtml(l.timestamp)}</span>
+          </div>
+          <div style="color:var(--text-secondary);">
+            ${escapeHtml(l.device_info || "-")}${l.ip_address ? ` &bull; IP: <strong>${escapeHtml(l.ip_address)}</strong>` : ""}
+          </div>
+          ${l.details ? `<div style="margin-top:3px;">${escapeHtml(l.details)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    /* ================= ADMIN: BLOCKED IPS & DEVICES ================= */
+    async function openBlockedModal() {
+      if (!currentUser || currentUser.role !== "admin") return;
+      switchBlockedTab("ips");
+      document.getElementById("blockedModal").classList.remove("hidden");
+      await loadBlockedList();
+    }
+
+    function switchBlockedTab(tab) {
+      document.getElementById("tabBlockedIps").classList.toggle("active", tab === "ips");
+      document.getElementById("tabBlockedDevices").classList.toggle("active", tab === "devices");
+      document.getElementById("blockedIpsContainer").classList.toggle("hidden", tab !== "ips");
+      document.getElementById("blockedDevicesContainer").classList.toggle("hidden", tab !== "devices");
+    }
+
+    async function loadBlockedList() {
+      const ipBox = document.getElementById("blockedIpsContainer");
+      const devBox = document.getElementById("blockedDevicesContainer");
+      ipBox.innerHTML = `<div class="empty-state">Loading blocked IPs...</div>`;
+      devBox.innerHTML = `<div class="empty-state">Loading blocked devices...</div>`;
+
+      const res = await callApi({
+        action: "getBlocked",
+        username: currentUser.username,
+        token: authToken
+      });
+
+      if (res.status !== "success") {
+        ipBox.innerHTML = `<div class="empty-state">${escapeHtml(res.message || "Error loading blocked list.")}</div>`;
+        devBox.innerHTML = "";
+        return;
+      }
+
+      const ips = res.blockedIps || [];
+      if (!ips.length) {
+        ipBox.innerHTML = `<div class="empty-state">No blocked IP addresses.</div>`;
+      } else {
+        ipBox.innerHTML = ips.map(item => `
+          <div class="blocked-card">
+            <div>
+              <div class="blocked-title">${escapeHtml(item.ip_address)}</div>
+              <div class="blocked-meta">
+                ${escapeHtml(item.reason || "Blocked")}<br />
+                Blocked At: ${escapeHtml(item.blocked_at)}
+              </div>
+            </div>
+            <button type="button" class="pill-btn" onclick="unblockIp('${escapeJsStr(item.ip_address)}')">Unblock</button>
+          </div>
+        `).join("");
+      }
+
+      const devs = res.blockedDevices || [];
+      if (!devs.length) {
+        devBox.innerHTML = `<div class="empty-state">No blocked devices.</div>`;
+      } else {
+        devBox.innerHTML = devs.map(item => `
+          <div class="blocked-card">
+            <div>
+              <div class="blocked-title">${escapeHtml(item.device_id)}</div>
+              <div class="blocked-meta">
+                Last IP: <strong>${escapeHtml(item.last_ip || "-")}</strong><br />
+                ${escapeHtml(item.reason || "Blocked")}<br />
+                Blocked At: ${escapeHtml(item.blocked_at)}
+              </div>
+            </div>
+            <button type="button" class="pill-btn" onclick="unblockDevice('${escapeJsStr(item.device_id)}')">Unblock</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    async function unblockIp(ip) {
+      if (!confirm(`Unblock IP address "${ip}"?`)) return;
+      const res = await callApi({ action: "unblockIp", username: currentUser.username, token: authToken, ipAddress: ip });
+      if (res.status === "success") await loadBlockedList();
+      else alert(res.message || "Failed to unblock IP.");
+    }
+
+    async function unblockDevice(devId) {
+      if (!confirm(`Unblock device "${devId}"?`)) return;
+      const res = await callApi({ action: "unblockDevice", username: currentUser.username, token: authToken, deviceId: devId });
+      if (res.status === "success") await loadBlockedList();
+      else alert(res.message || "Failed to unblock device.");
+    }
+
+    /* ================= MULTI-BUS / COMBO MODAL ================= */
+    function openMultiTripModal() {
+      const ownedBuses = getOwnedBuses();
+      if (!ownedBuses.length) { alert("You do not have Owner access to any bus."); return; }
+
+      document.getElementById("multiBusCheckboxes").innerHTML = ownedBuses.map(bus => `
         <label class="bus-check-item">
           <div class="bus-check-left">
-            <input type="checkbox" class="combo-bus-cb" value="${bus.secretId}" onchange="updateSelectedBusCount()" />
-            <span class="bus-check-title">${bus.busName}</span>
+            <input type="checkbox" class="combo-bus-cb" value="${escapeHtml(bus.secretId)}" onchange="updateSelectedBusCount()" />
+            <span class="bus-check-title">${escapeHtml(bus.busName)}</span>
           </div>
-          <span class="bus-check-reg">${bus.busNumber}</span>
+          <span class="bus-check-reg">${escapeHtml(bus.busNumber)}</span>
         </label>
       `).join("");
 
@@ -1954,12 +1781,7 @@
 
     function updateSelectedBusCount() {
       const checked = document.querySelectorAll(".combo-bus-cb:checked").length;
-      const badge = document.getElementById("selectedBusCountBadge");
-      if (checked > 1) {
-        badge.textContent = `(${checked} buses — Combo Trip)`;
-      } else {
-        badge.textContent = `(${checked} selected)`;
-      }
+      document.getElementById("selectedBusCountBadge").textContent = checked > 1 ? `(${checked} buses — Combo Trip)` : `(${checked} selected)`;
     }
 
     function toggleSelectAllBuses() {
@@ -1972,10 +1794,7 @@
     async function handleMultiTripSubmit(e) {
       e.preventDefault();
       const selectedIds = Array.from(document.querySelectorAll(".combo-bus-cb:checked")).map(cb => cb.value);
-      if (!selectedIds.length) {
-        alert("Please select at least one of your buses.");
-        return;
-      }
+      if (!selectedIds.length) { alert("Please select at least one of your buses."); return; }
 
       const btn = document.getElementById("saveMultiTripBtn");
       btn.disabled = true;
@@ -2008,7 +1827,7 @@
       }
     }
 
-    /* ================= MAIN ADMIN: USER MANAGEMENT FUNCTIONS ================= */
+    /* ================= ADMIN: USER MANAGEMENT ================= */
     async function openManageUsersModal() {
       if (currentUser.role !== "admin") return;
       switchUserTab("list");
@@ -2017,47 +1836,24 @@
     }
 
     function switchUserTab(tab) {
-      const listTab = document.getElementById("userListTab");
-      const addTab = document.getElementById("userAddTab");
-      const btnList = document.getElementById("tabExistingUsers");
-      const btnAdd = document.getElementById("tabAddUser");
-
-      if (tab === "add") {
-        listTab.classList.add("hidden");
-        addTab.classList.remove("hidden");
-        btnList.classList.remove("active");
-        btnAdd.classList.add("active");
-
-        // പുതിയ യൂസർ ആഡ് ചെയ്യുമ്പോൾ ഡിഫോൾട്ട് ആയി Viewer സെറ്റ് ചെയ്യുന്നു
+      const isAdd = tab === "add";
+      document.getElementById("userListTab").classList.toggle("hidden", isAdd);
+      document.getElementById("userAddTab").classList.toggle("hidden", !isAdd);
+      document.getElementById("tabExistingUsers").classList.toggle("active", !isAdd);
+      document.getElementById("tabAddUser").classList.toggle("active", isAdd);
+      if (isAdd) {
         document.getElementById("adminNewRole").value = "viewer";
         toggleNewUserBusBox();
         renderUserBusCheckboxes("adminNewUserBusList", []);
-      } else {
-        addTab.classList.add("hidden");
-        listTab.classList.remove("hidden");
-        btnAdd.classList.remove("active");
-        btnList.classList.add("active");
       }
     }
 
     function toggleNewUserBusBox() {
-      const role = document.getElementById("adminNewRole").value;
-      const wrap = document.getElementById("adminNewUserBusWrap");
-      if (role === "owner") {
-        wrap.classList.remove("hidden");
-      } else {
-        wrap.classList.add("hidden");
-      }
+      document.getElementById("adminNewUserBusWrap").classList.toggle("hidden", document.getElementById("adminNewRole").value !== "owner");
     }
 
     function toggleEditUserBusBox() {
-      const role = document.getElementById("editUserRole").value;
-      const wrap = document.getElementById("editUserBusWrap");
-      if (role === "owner") {
-        wrap.classList.remove("hidden");
-      } else {
-        wrap.classList.add("hidden");
-      }
+      document.getElementById("editUserBusWrap").classList.toggle("hidden", document.getElementById("editUserRole").value !== "owner");
     }
 
     function renderUserBusCheckboxes(containerId, preselectedIds) {
@@ -2070,10 +1866,10 @@
       container.innerHTML = allBuses.map(bus => `
         <label class="bus-check-item">
           <div class="bus-check-left">
-            <input type="checkbox" class="user-bus-cb" value="${bus.secretId}" ${selectedSet.has(bus.secretId) ? "checked" : ""} />
-            <span class="bus-check-title">${bus.busName}</span>
+            <input type="checkbox" class="user-bus-cb" value="${escapeHtml(bus.secretId)}" ${selectedSet.has(bus.secretId) ? "checked" : ""} />
+            <span class="bus-check-title">${escapeHtml(bus.busName)}</span>
           </div>
-          <span class="bus-check-reg">${bus.busNumber}</span>
+          <span class="bus-check-reg">${escapeHtml(bus.busNumber)}</span>
         </label>
       `).join("");
     }
@@ -2082,14 +1878,9 @@
       const container = document.getElementById("adminUsersContainer");
       container.innerHTML = `<div class="empty-state">Loading users...</div>`;
 
-      const res = await callApi({
-        action: "getUsers",
-        username: currentUser.username,
-        token: authToken
-      });
-
+      const res = await callApi({ action: "getUsers", username: currentUser.username, token: authToken });
       if (res.status !== "success") {
-        container.innerHTML = `<div class="empty-state">${res.message || "Failed to load users."}</div>`;
+        container.innerHTML = `<div class="empty-state">${escapeHtml(res.message || "Failed to load users.")}</div>`;
         return;
       }
 
@@ -2107,10 +1898,10 @@
         const badgeClass = isOwner ? "role-tag-owner" : "role-tag-viewer";
         let assignedText = "View Fleet Availability Only";
         if (isOwner) {
-          if (u.allowedBuses.toUpperCase() === "ALL") {
+          if ((u.allowedBuses || "").toUpperCase() === "ALL") {
             assignedText = "Owner Access: All Buses";
           } else {
-            const ids = u.allowedBuses.split(",").map(s => s.trim()).filter(Boolean);
+            const ids = (u.allowedBuses || "").split(",").map(s => s.trim()).filter(Boolean);
             const names = ids.map(id => busNameMap[id] || id);
             assignedText = names.length ? `Owner Buses: ${names.join(", ")}` : "Owner (No buses assigned)";
           }
@@ -2120,17 +1911,18 @@
           <div class="user-manage-card">
             <div class="user-manage-info">
               <h4>
-                <span>${u.username}</span>
-                <span class="role-badge ${badgeClass}">${u.role}</span>
+                <span>${escapeHtml(u.username)}</span>
+                <span class="role-badge ${badgeClass}">${escapeHtml(u.role)}</span>
+                ${u.isLocked ? `<span class="role-badge role-tag-locked">LOCKED</span>` : ""}
               </h4>
               <div class="user-manage-sub">
-                ${u.profile ? `${u.profile}<br />` : ""}
-                <strong>${assignedText}</strong> &bull; Devices: ${u.activeDeviceCount}/3
+                ${u.profile ? `${escapeHtml(u.profile)}<br />` : ""}
+                <strong>${escapeHtml(assignedText)}</strong> &bull; Devices: ${u.activeDeviceCount}/3
               </div>
             </div>
             <div class="user-manage-actions">
-              <button type="button" class="btn-card-icon" onclick="openEditUserModal('${u.username}')">Edit</button>
-              <button type="button" class="btn-card-icon btn-card-danger" onclick="deleteManagedUser('${u.username}')">&times;</button>
+              <button type="button" class="btn-card-icon" onclick="openEditUserModal('${escapeJsStr(u.username)}')">Edit</button>
+              <button type="button" class="btn-card-icon btn-card-danger" onclick="deleteManagedUser('${escapeJsStr(u.username)}')">&times;</button>
             </div>
           </div>
         `;
@@ -2147,10 +1939,7 @@
       let allowedBuses = [];
       if (newRole === "owner") {
         allowedBuses = Array.from(document.querySelectorAll("#adminNewUserBusList .user-bus-cb:checked")).map(cb => cb.value);
-        if (!allowedBuses.length) {
-          alert("Please select at least one bus for Owner access.");
-          return;
-        }
+        if (!allowedBuses.length) { alert("Please select at least one bus for Owner access."); return; }
       }
 
       const btn = document.getElementById("adminCreateUserBtn");
@@ -2162,11 +1951,7 @@
           action: "addUser",
           username: currentUser.username,
           token: authToken,
-          newUsername: newUsername,
-          newPassword: newPassword,
-          newProfile: newProfile,
-          newRole: newRole,
-          allowedBuses: allowedBuses
+          newUsername, newPassword, newProfile, newRole, allowedBuses
         });
 
         if (res.status === "success") {
@@ -2198,7 +1983,6 @@
 
       const existingIds = userObj.allowedBuses ? userObj.allowedBuses.split(",").map(s => s.trim()).filter(Boolean) : [];
       renderUserBusCheckboxes("editUserBusList", existingIds);
-
       document.getElementById("editUserModal").classList.remove("hidden");
     }
 
@@ -2212,10 +1996,7 @@
       let allowedBuses = [];
       if (newRole === "owner") {
         allowedBuses = Array.from(document.querySelectorAll("#editUserBusList .user-bus-cb:checked")).map(cb => cb.value);
-        if (!allowedBuses.length) {
-          alert("Please select at least one bus for Owner access.");
-          return;
-        }
+        if (!allowedBuses.length) { alert("Please select at least one bus for Owner access."); return; }
       }
 
       const btn = document.getElementById("adminSaveUserBtn");
@@ -2227,11 +2008,7 @@
           action: "updateUser",
           username: currentUser.username,
           token: authToken,
-          targetUsername: targetUsername,
-          newProfile: newProfile,
-          newRole: newRole,
-          allowedBuses: allowedBuses,
-          resetPassword: resetPassword
+          targetUsername, newProfile, newRole, allowedBuses, resetPassword
         });
 
         if (res.status === "success") {
@@ -2248,34 +2025,24 @@
     }
 
     async function deleteManagedUser(targetUsername) {
-      if (!confirm(`Are you sure you want to permanently remove user "${targetUsername}"? They will be logged out immediately.`)) return;
-      const res = await callApi({
-        action: "deleteUser",
-        username: currentUser.username,
-        token: authToken,
-        targetUsername: targetUsername
-      });
-
-      if (res.status === "success") {
-        await loadManagedUsers();
-      } else {
-        alert(res.message || "Failed to remove user.");
-      }
+      if (!confirm(`Are you sure you want to permanently remove user "${targetUsername}"?`)) return;
+      const res = await callApi({ action: "deleteUser", username: currentUser.username, token: authToken, targetUsername });
+      if (res.status === "success") await loadManagedUsers();
+      else alert(res.message || "Failed to remove user.");
     }
 
-    /* ================= OTHER MODALS & ACTIONS ================= */
+    /* ================= PROFILE & OTHER MODALS ================= */
     function openProfileModal() {
       document.getElementById("profUsername").textContent = currentUser.username;
       document.getElementById("profDetails").textContent = currentUser.profile || "Concern Tour Planners Team";
       document.getElementById("profRole").textContent = currentUser.role;
 
-      const devList = document.getElementById("activeDevicesList");
       const devices = currentUser.activeDevices || [];
-      devList.innerHTML = devices.map(d => `
+      document.getElementById("activeDevicesList").innerHTML = devices.map(d => `
         <div class="device-row">
           <div>
-            <strong>${d.device}</strong><br />
-            <span style="color:var(--text-secondary);">Logged in: ${d.loginAt}</span>
+            <strong>${escapeHtml(d.device)}</strong><br />
+            <span style="color:var(--text-secondary);">Logged in: ${escapeHtml(d.loginAt)}</span>
           </div>
           ${d.isCurrent ? `<span class="current-tag">This Device</span>` : ""}
         </div>
@@ -2284,26 +2051,18 @@
       document.getElementById("profileModal").classList.remove("hidden");
     }
 
-    function openAddBusModal() {
-      document.getElementById("addBusModal").classList.remove("hidden");
-    }
-
+    function openAddBusModal() { document.getElementById("addBusModal").classList.remove("hidden"); }
     function openAddTripModal() {
-      if (selectedDateFilter) {
-        document.getElementById("tripDateInput").value = selectedDateFilter;
-      }
+      if (selectedDateFilter) document.getElementById("tripDateInput").value = selectedDateFilter;
       document.getElementById("addTripModal").classList.remove("hidden");
     }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.add("hidden");
-    }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
     async function handleAddBusSubmit(e) {
       e.preventDefault();
       const btn = document.getElementById("saveBusBtn");
       btn.disabled = true;
-      btn.textContent = "Creating Bus & Sheet...";
+      btn.textContent = "Creating Bus...";
 
       try {
         const res = await callApi({
@@ -2318,7 +2077,7 @@
         });
 
         if (res.status === "success") {
-          allBuses.push(res.bus);
+          allBuses.unshift(res.bus);
           updateFrontActionButtons();
           renderBusGrid();
           closeModal("addBusModal");
@@ -2328,18 +2087,13 @@
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = "Create Bus & Trip Sheet";
+        btn.textContent = "Create Bus";
       }
     }
 
     async function deleteBus(secretId, busName) {
       if (!confirm(`Are you sure you want to remove "${busName}"?`)) return;
-      const res = await callApi({
-        action: "deleteBus",
-        username: currentUser.username,
-        token: authToken,
-        secretId: secretId
-      });
+      const res = await callApi({ action: "deleteBus", username: currentUser.username, token: authToken, secretId });
       if (res.status === "success") {
         allBuses = allBuses.filter(b => b.secretId !== secretId);
         updateFrontActionButtons();
@@ -2393,7 +2147,7 @@
         username: currentUser.username,
         token: authToken,
         secretId: selectedBus.secretId,
-        tripId: tripId
+        tripId
       });
       if (res.status === "success") {
         currentBusTrips = currentBusTrips.filter(t => t.tripId !== tripId);
@@ -2403,21 +2157,13 @@
     }
 
     async function logoutCurrentDevice() {
-      await callApi({
-        action: "logout",
-        username: currentUser.username,
-        token: authToken
-      });
+      await callApi({ action: "logout", username: currentUser.username, token: authToken });
       forceLocalLogout();
     }
 
     async function logoutAllDevices() {
       if (!confirm("Sign out from all active devices immediately?")) return;
-      await callApi({
-        action: "logoutAll",
-        username: currentUser.username,
-        token: authToken
-      });
+      await callApi({ action: "logoutAll", username: currentUser.username, token: authToken });
       forceLocalLogout();
     }
 
