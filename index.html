@@ -6,7 +6,7 @@
   <title>Concern Tour Planners — Fleet & Trip Portal</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <!-- Cloudflare Turnstile Script -->
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #f5f5f7 0%, #e8eaed 50%, #f2f2f7 100%);
@@ -515,19 +515,19 @@
       <form id="loginForm" onsubmit="handleLoginSubmit(event)">
         <div class="input-group">
           <label for="loginUsername">Username</label>
-          <input type="text" id="loginUsername" class="apple-input" placeholder="Enter your username" autocomplete="username" required />
+          <input type="text" id="loginUsername" class="apple-input" placeholder="Enter your username" autocomplete="username" maxlength="64" required />
         </div>
 
         <div class="input-group">
           <label for="loginPassword">Password</label>
           <div class="password-wrap">
-            <input type="password" id="loginPassword" class="apple-input" placeholder="Enter your password" autocomplete="current-password" required />
+            <input type="password" id="loginPassword" class="apple-input" placeholder="Enter your password" autocomplete="current-password" maxlength="128" required />
             <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('loginPassword', this)">Show</button>
           </div>
         </div>
 
-        <!-- Cloudflare Turnstile Widget -->
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGlq3BrtPr9HiEI-" data-callback="onTurnstileSuccess" data-theme="light"></div>
+        <!-- Cloudflare Turnstile Widget (Login) -->
+        <div id="turnstileLoginBox" style="margin: 10px 0;"></div>
 
         <button type="submit" id="loginBtn" class="btn-primary">
           <span id="loginBtnText">Sign In</span>
@@ -542,10 +542,14 @@
         <div class="input-group">
           <label for="twoStepCodeInput">Secret Code</label>
           <div class="password-wrap">
-            <input type="password" id="twoStepCodeInput" class="apple-input" placeholder="Enter Admin secret code" autocomplete="one-time-code" required />
+            <input type="password" id="twoStepCodeInput" class="apple-input" placeholder="Enter Admin secret code" autocomplete="one-time-code" maxlength="128" required />
             <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('twoStepCodeInput', this)">Show</button>
           </div>
         </div>
+
+        <!-- Cloudflare Turnstile Widget (2-Step Verification) -->
+        <div id="turnstileTwoStepBox" style="margin: 10px 0;"></div>
+
         <button type="submit" id="twoStepBtn" class="btn-primary">
           <span id="twoStepBtnText">Verify &amp; Sign In</span>
         </button>
@@ -713,14 +717,14 @@
       <form onsubmit="handleSetSecretCodeSubmit(event)">
         <div class="input-group">
           <label>New Secret Code (min 4 characters) *</label>
-          <input type="text" id="newSecretCodeInput" class="apple-input" placeholder="Enter a strong secret code" minlength="4" required />
+          <input type="text" id="newSecretCodeInput" class="apple-input" placeholder="Enter a strong secret code" minlength="4" maxlength="128" required />
         </div>
         <button type="submit" id="saveSecretCodeBtn" class="btn-primary">Save Secret Code</button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== 5. SET NEW PASSWORD POPUP (AUTO-LOGIN / OPTIONAL) ==================== -->
+  <!-- ==================== 5. SET NEW PASSWORD POPUP (WITH CURRENT PASSWORD CHECK) ==================== -->
   <div id="setNewPasswordModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-top">
@@ -728,13 +732,20 @@
         <button type="button" class="close-x" id="closeSetPassBtn" onclick="closeModal('setNewPasswordModal')">&times;</button>
       </div>
       <p style="font-size:13px; color:var(--text-secondary); margin-bottom:16px; line-height:1.45;">
-        You can update your password now to keep your account secure.
+        Update your password to keep your account secure. Changing your password will sign out all other active devices.
       </p>
       <form onsubmit="handleChangeOwnPasswordSubmit(event)">
+        <div class="input-group" id="currentPassGroup">
+          <label>Current Password *</label>
+          <div class="password-wrap">
+            <input type="password" id="ownCurrentPasswordInput" class="apple-input" placeholder="Enter current password" maxlength="128" />
+            <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('ownCurrentPasswordInput', this)">Show</button>
+          </div>
+        </div>
         <div class="input-group">
           <label>New Password (min 4 characters) *</label>
           <div class="password-wrap">
-            <input type="password" id="ownNewPasswordInput" class="apple-input" placeholder="Enter new password" minlength="4" required />
+            <input type="password" id="ownNewPasswordInput" class="apple-input" placeholder="Enter new password" minlength="4" maxlength="128" required />
             <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('ownNewPasswordInput', this)">Show</button>
           </div>
         </div>
@@ -787,23 +798,23 @@
       <form onsubmit="handleAddBusSubmit(event)">
         <div class="input-group">
           <label>Bus Name *</label>
-          <input type="text" id="newBusName" class="apple-input" placeholder="e.g. Concern Holidays" required />
+          <input type="text" id="newBusName" class="apple-input" placeholder="e.g. Concern Holidays" maxlength="100" required />
         </div>
         <div class="input-group">
           <label>Registration Number *</label>
-          <input type="text" id="newBusNumber" class="apple-input" placeholder="e.g. KL 61 11 0064" required />
+          <input type="text" id="newBusNumber" class="apple-input" placeholder="e.g. KL 61 11 0064" maxlength="40" required />
         </div>
         <div class="input-group">
           <label>Owner Name</label>
-          <input type="text" id="newBusOwner" class="apple-input" placeholder="Bus owner full name" />
+          <input type="text" id="newBusOwner" class="apple-input" placeholder="Bus owner full name" maxlength="100" />
         </div>
         <div class="input-group">
           <label>Owner Contact Number</label>
-          <input type="tel" id="newBusContact" class="apple-input" placeholder="Phone number" />
+          <input type="tel" id="newBusContact" class="apple-input" placeholder="Phone number" maxlength="30" />
         </div>
         <div class="input-group">
           <label>Google Drive Photo Link (Optional)</label>
-          <input type="text" id="newBusPhoto" class="apple-input" placeholder="Leave blank for default bus symbol" />
+          <input type="text" id="newBusPhoto" class="apple-input" placeholder="Leave blank for default bus symbol" maxlength="500" />
         </div>
         <button type="submit" id="saveBusBtn" class="btn-primary">Create Bus</button>
       </form>
@@ -828,19 +839,19 @@
         </div>
         <div class="input-group">
           <label>Destination / Route *</label>
-          <input type="text" id="tripRouteInput" class="apple-input" placeholder="e.g. Vagamon - Kodaikanal Package" required />
+          <input type="text" id="tripRouteInput" class="apple-input" placeholder="e.g. Vagamon - Kodaikanal Package" maxlength="200" required />
         </div>
         <div class="input-group">
           <label>Booked By / Party Name</label>
-          <input type="text" id="tripBookedByInput" class="apple-input" placeholder="Organizer or group name" />
+          <input type="text" id="tripBookedByInput" class="apple-input" placeholder="Organizer or group name" maxlength="100" />
         </div>
         <div class="input-group">
           <label>Contact Number</label>
-          <input type="tel" id="tripContactInput" class="apple-input" placeholder="Customer contact number" />
+          <input type="tel" id="tripContactInput" class="apple-input" placeholder="Customer contact number" maxlength="30" />
         </div>
         <div class="input-group">
           <label>Notes / Package Details</label>
-          <input type="text" id="tripNotesInput" class="apple-input" placeholder="Pickup point, days, or special notes" />
+          <input type="text" id="tripNotesInput" class="apple-input" placeholder="Pickup point, days, or special notes" maxlength="500" />
         </div>
         <button type="submit" id="saveTripBtn" class="btn-primary">Save Trip</button>
       </form>
@@ -872,19 +883,19 @@
         </div>
         <div class="input-group">
           <label>Destination / Route *</label>
-          <input type="text" id="multiTripRoute" class="apple-input" placeholder="e.g. Munnar - Vagamon Combo Trip" required />
+          <input type="text" id="multiTripRoute" class="apple-input" placeholder="e.g. Munnar - Vagamon Combo Trip" maxlength="200" required />
         </div>
         <div class="input-group">
           <label>Booked By / Party Name</label>
-          <input type="text" id="multiTripBookedBy" class="apple-input" placeholder="Organizer or group name" />
+          <input type="text" id="multiTripBookedBy" class="apple-input" placeholder="Organizer or group name" maxlength="100" />
         </div>
         <div class="input-group">
           <label>Contact Number</label>
-          <input type="tel" id="multiTripContact" class="apple-input" placeholder="Customer contact number" />
+          <input type="tel" id="multiTripContact" class="apple-input" placeholder="Customer contact number" maxlength="30" />
         </div>
         <div class="input-group">
           <label>Notes / Package Details</label>
-          <input type="text" id="multiTripNotes" class="apple-input" placeholder="Pickup point, days, or special notes" />
+          <input type="text" id="multiTripNotes" class="apple-input" placeholder="Pickup point, days, or special notes" maxlength="450" />
         </div>
         <button type="submit" id="saveMultiTripBtn" class="btn-primary">Confirm &amp; Schedule Trip</button>
       </form>
@@ -907,15 +918,15 @@
         <form onsubmit="handleAdminAddUserSubmit(event)">
           <div class="input-group">
             <label>Username *</label>
-            <input type="text" id="adminNewUsername" class="apple-input" placeholder="Enter login username" required />
+            <input type="text" id="adminNewUsername" class="apple-input" placeholder="Enter login username" maxlength="64" required />
           </div>
           <div class="input-group">
             <label>Password *</label>
-            <input type="text" id="adminNewPassword" class="apple-input" placeholder="Set login password (min 4 chars)" minlength="4" required />
+            <input type="text" id="adminNewPassword" class="apple-input" placeholder="Set login password (min 4 chars)" minlength="4" maxlength="128" required />
           </div>
           <div class="input-group">
             <label>Display Name / Phone / Notes</label>
-            <input type="text" id="adminNewProfile" class="apple-input" placeholder="e.g. Rahul | 9876543210" />
+            <input type="text" id="adminNewProfile" class="apple-input" placeholder="e.g. Rahul | 9876543210" maxlength="200" />
           </div>
           <div class="input-group">
             <label>Access Role *</label>
@@ -945,7 +956,7 @@
         <input type="hidden" id="editTargetUsername" />
         <div class="input-group">
           <label>Display Name / Phone / Notes</label>
-          <input type="text" id="editUserProfile" class="apple-input" placeholder="Name or contact details" />
+          <input type="text" id="editUserProfile" class="apple-input" placeholder="Name or contact details" maxlength="200" />
         </div>
         <div class="input-group">
           <label>Access Role *</label>
@@ -960,7 +971,7 @@
         </div>
         <div class="input-group">
           <label>Reset Password (Optional)</label>
-          <input type="text" id="editUserNewPass" class="apple-input" placeholder="Leave blank to keep existing password" />
+          <input type="text" id="editUserNewPass" class="apple-input" placeholder="Leave blank to keep existing password" maxlength="128" />
         </div>
         <button type="submit" id="adminSaveUserBtn" class="btn-primary">Save Changes</button>
       </form>
@@ -969,19 +980,26 @@
 
   <script>
     const API_URL = "https://ctp-proxy.concerntourplanets.workers.dev";
-    const STORAGE_KEY = "ctp_auth_session_v1";
+    const TURNSTILE_SITEKEY = "0x4AAAAAAGlq3BrtPr9HiEI-";
+    const USER_META_KEY = "ctp_auth_user_v2"; // Only stores username (NO auth token in localStorage)
     const DEVICE_ID_KEY = "ctp_device_uid_v1";
 
     let currentUser = null;
-    let authToken = null;
     let allBuses = [];
     let selectedBus = null;
     let currentBusTrips = [];
     let currentCalDate = new Date();
     let selectedDateFilter = null;
-    let turnstileToken = null;
     let managedUsersCache = [];
-    let pendingAdminCreds = null; // Stores username/password temporarily during 2-Step verification
+
+    // Secure 2-Step challenge token (NO password kept in browser memory)
+    let pendingChallengeToken = null;
+
+    // Separate Turnstile widget states for Login & 2-Step
+    let loginTurnstileToken = null;
+    let twoStepTurnstileToken = null;
+    let loginWidgetId = null;
+    let twoStepWidgetId = null;
 
     // XSS Protection: Escape any dynamic text before injecting into innerHTML
     function escapeHtml(value) {
@@ -999,8 +1017,40 @@
       return String(value).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
-    function onTurnstileSuccess(token) {
-      turnstileToken = token;
+    function renderLoginTurnstile() {
+      if (!window.turnstile) {
+        setTimeout(renderLoginTurnstile, 250);
+        return;
+      }
+      if (loginWidgetId !== null) {
+        window.turnstile.reset(loginWidgetId);
+        loginTurnstileToken = null;
+        return;
+      }
+      loginWidgetId = window.turnstile.render("#turnstileLoginBox", {
+        sitekey: TURNSTILE_SITEKEY,
+        theme: "light",
+        callback: (token) => { loginTurnstileToken = token; },
+        "expired-callback": () => { loginTurnstileToken = null; }
+      });
+    }
+
+    function renderTwoStepTurnstile() {
+      if (!window.turnstile) {
+        setTimeout(renderTwoStepTurnstile, 250);
+        return;
+      }
+      if (twoStepWidgetId !== null) {
+        window.turnstile.reset(twoStepWidgetId);
+        twoStepTurnstileToken = null;
+        return;
+      }
+      twoStepWidgetId = window.turnstile.render("#turnstileTwoStepBox", {
+        sitekey: TURNSTILE_SITEKEY,
+        theme: "light",
+        callback: (token) => { twoStepTurnstileToken = token; },
+        "expired-callback": () => { twoStepTurnstileToken = null; }
+      });
     }
 
     function getStoredDeviceId() {
@@ -1010,17 +1060,6 @@
         localStorage.setItem(DEVICE_ID_KEY, devId);
       }
       return devId;
-    }
-
-    async function fetchLiveIp() {
-      try {
-        const res = await fetch("https://api.ipify.org?format=json");
-        const data = await res.json();
-        if (data && data.ip) return data.ip;
-      } catch (e) {
-        return "";
-      }
-      return "";
     }
 
     function getDeviceInfo() {
@@ -1040,6 +1079,7 @@
       return `${os} (${browser})`;
     }
 
+    // Only allow trusted Google Drive / Googleusercontent image links
     function parseDriveImageUrl(url) {
       if (!url) return "";
       const clean = String(url).trim();
@@ -1047,7 +1087,14 @@
       if (matchFile && matchFile[1]) return `https://lh3.googleusercontent.com/d/${matchFile[1]}`;
       const matchIdParam = clean.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (matchIdParam && matchIdParam[1]) return `https://lh3.googleusercontent.com/d/${matchIdParam[1]}`;
-      if (/^https?:\/\//i.test(clean)) return clean;
+      try {
+        const parsed = new URL(clean);
+        if (parsed.protocol === "https:" && (parsed.hostname.endsWith(".googleusercontent.com") || parsed.hostname.endsWith(".google.com"))) {
+          return clean;
+        }
+      } catch (e) {
+        return "";
+      }
       return "";
     }
 
@@ -1056,11 +1103,17 @@
       return String(rawTime).trim();
     }
 
+    // Helper: Get today's date in IST (YYYY-MM-DD)
+    function getISTTodayDateStr() {
+      const now = new Date();
+      const istMs = now.getTime() + 5.5 * 60 * 60 * 1000;
+      return new Date(istMs).toISOString().split("T")[0];
+    }
+
+    // credentials: "include" ensures HttpOnly cookies (ctp_auth_token & ctp_dev_id) are sent automatically
     async function callApi(payload) {
-      const liveIp = await fetchLiveIp();
       const devId = getStoredDeviceId();
       payload.deviceInfo = getDeviceInfo();
-      payload.ipAddress = liveIp;
       payload.deviceId = devId;
 
       const response = await fetch(API_URL, {
@@ -1074,7 +1127,6 @@
       });
 
       const data = await response.json();
-      // If server flagged this device as blocked, persist the ID locally as well
       if (data && data.blockedDeviceId) {
         localStorage.setItem(DEVICE_ID_KEY, data.blockedDeviceId);
       }
@@ -1085,31 +1137,30 @@
       document.getElementById("bootLoaderView").classList.add("hidden");
       document.getElementById("appView").classList.add("hidden");
       document.getElementById("loginView").classList.remove("hidden");
+      renderLoginTurnstile();
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
+      // Remove legacy insecure token key if present
+      localStorage.removeItem("ctp_auth_session_v1");
+
+      const savedUsername = localStorage.getItem(USER_META_KEY);
+      if (savedUsername) {
         try {
-          const parsed = JSON.parse(saved);
-          if (parsed.username && parsed.token) {
-            authToken = parsed.token;
-            const res = await callApi({
-              action: "getDashboardData",
-              username: parsed.username,
-              token: parsed.token
-            });
-            if (res.status === "success") {
-              currentUser = res.user;
-              allBuses = res.buses || [];
-              enterApp(true); // isAutoLogin = true
-              return;
-            } else {
-              localStorage.removeItem(STORAGE_KEY);
-            }
+          const res = await callApi({
+            action: "getDashboardData",
+            username: savedUsername
+          });
+          if (res.status === "success") {
+            currentUser = res.user;
+            allBuses = res.buses || [];
+            enterApp(true);
+            return;
+          } else {
+            localStorage.removeItem(USER_META_KEY);
           }
         } catch (e) {
-          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(USER_META_KEY);
         }
       }
       showLoginScreen();
@@ -1144,7 +1195,7 @@
       const btn = document.getElementById("loginBtn");
       const btnText = document.getElementById("loginBtnText");
 
-      if (!turnstileToken) {
+      if (!loginTurnstileToken) {
         showLoginAlert("Security check in progress. Please wait a second and click Sign In again.", "error");
         return;
       }
@@ -1158,41 +1209,39 @@
           action: "login",
           username: username,
           password: password,
-          turnstileToken: turnstileToken
+          turnstileToken: loginTurnstileToken
         });
 
         if (res.status === "require_two_step") {
-          pendingAdminCreds = { username, password };
+          pendingChallengeToken = res.challengeToken;
+          document.getElementById("loginPassword").value = "";
           document.getElementById("loginForm").classList.add("hidden");
           document.getElementById("twoStepForm").classList.remove("hidden");
           document.getElementById("twoStepCodeInput").value = "";
           document.getElementById("twoStepCodeInput").focus();
+          renderTwoStepTurnstile();
           btn.disabled = false;
           btnText.textContent = "Sign In";
           return;
         }
 
         if (res.status === "setup_two_step") {
-          authToken = res.token;
           currentUser = res.user;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ username: currentUser.username, token: authToken }));
-          const dashRes = await callApi({ action: "getDashboardData", username: currentUser.username, token: authToken });
-          allBuses = dashRes.buses || [];
-          if (dashRes.user) currentUser = dashRes.user;
-          enterApp(false);
+          localStorage.setItem(USER_META_KEY, currentUser.username);
+          document.getElementById("bootLoaderView").classList.add("hidden");
+          document.getElementById("loginView").classList.add("hidden");
+          document.getElementById("appView").classList.remove("hidden");
           openSetupSecretCodeModal();
           return;
         }
 
         if (res.status === "success") {
-          authToken = res.token;
           currentUser = res.user;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ username: currentUser.username, token: authToken }));
+          localStorage.setItem(USER_META_KEY, currentUser.username);
 
           const dashRes = await callApi({
             action: "getDashboardData",
-            username: currentUser.username,
-            token: authToken
+            username: currentUser.username
           });
           allBuses = dashRes.buses || [];
           if (dashRes.user) currentUser = dashRes.user;
@@ -1201,24 +1250,27 @@
           showLoginAlert(res.message || "Authentication failed.", "error");
           btn.disabled = false;
           btnText.textContent = "Sign In";
-          if (window.turnstile) turnstile.reset();
-          turnstileToken = null;
+          renderLoginTurnstile();
         }
       } catch (err) {
         showLoginAlert("Network error. Please check your connection and try again.", "error");
         btn.disabled = false;
         btnText.textContent = "Sign In";
-        if (window.turnstile) turnstile.reset();
-        turnstileToken = null;
+        renderLoginTurnstile();
       }
     }
 
     async function handleTwoStepSubmit(e) {
       e.preventDefault();
-      if (!pendingAdminCreds) {
+      if (!pendingChallengeToken) {
         cancelTwoStep();
         return;
       }
+      if (!twoStepTurnstileToken) {
+        showLoginAlert("Security check in progress. Please wait a second and click Verify again.", "error");
+        return;
+      }
+
       const secretCode = document.getElementById("twoStepCodeInput").value.trim();
       const btn = document.getElementById("twoStepBtn");
       const btnText = document.getElementById("twoStepBtnText");
@@ -1230,21 +1282,19 @@
       try {
         const res = await callApi({
           action: "verifyTwoStep",
-          username: pendingAdminCreds.username,
-          password: pendingAdminCreds.password,
-          secretCode: secretCode
+          challengeToken: pendingChallengeToken,
+          secretCode: secretCode,
+          turnstileToken: twoStepTurnstileToken
         });
 
         if (res.status === "success") {
-          pendingAdminCreds = null;
-          authToken = res.token;
+          pendingChallengeToken = null;
           currentUser = res.user;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ username: currentUser.username, token: authToken }));
+          localStorage.setItem(USER_META_KEY, currentUser.username);
 
           const dashRes = await callApi({
             action: "getDashboardData",
-            username: currentUser.username,
-            token: authToken
+            username: currentUser.username
           });
           allBuses = dashRes.buses || [];
           if (dashRes.user) currentUser = dashRes.user;
@@ -1253,21 +1303,22 @@
           showLoginAlert(res.message || "Something went wrong.", "error");
           btn.disabled = false;
           btnText.textContent = "Verify & Sign In";
+          renderTwoStepTurnstile();
         }
       } catch (err) {
         showLoginAlert("Network error. Please try again.", "error");
         btn.disabled = false;
         btnText.textContent = "Verify & Sign In";
+        renderTwoStepTurnstile();
       }
     }
 
     function cancelTwoStep() {
-      pendingAdminCreds = null;
+      pendingChallengeToken = null;
       document.getElementById("twoStepForm").classList.add("hidden");
       document.getElementById("loginForm").classList.remove("hidden");
       hideLoginAlert();
-      if (window.turnstile) turnstile.reset();
-      turnstileToken = null;
+      renderLoginTurnstile();
     }
 
     function getOwnedBuses() {
@@ -1297,14 +1348,11 @@
       updateFrontActionButtons();
       renderBusGrid();
 
-      // Prompt Admin to set 2-Step Secret Code if not configured
       if (currentUser.role === "admin" && !currentUser.hasSecretCode) {
         openSetupSecretCodeModal();
       } else if (currentUser.mustChangePassword) {
-        // Mandatory password change popup if flagged by Admin
         openSetNewPasswordModal(true);
       } else if (isAutoLogin && currentUser.role !== "admin") {
-        // Optional popup for regular users on auto-login
         openSetNewPasswordModal(false);
       }
     }
@@ -1325,13 +1373,13 @@
         const res = await callApi({
           action: "setSecretCode",
           username: currentUser.username,
-          token: authToken,
           secretCode: secretCode
         });
         if (res.status === "success") {
           currentUser.hasSecretCode = true;
-          alert(res.message);
+          alert(res.message + " Please sign in again with your new secret code.");
           closeModal("setupSecretCodeModal");
+          forceLocalLogout();
         } else {
           alert(res.message || "Failed to save secret code.");
         }
@@ -1342,7 +1390,21 @@
     }
 
     function openSetNewPasswordModal(force = false) {
+      document.getElementById("ownCurrentPasswordInput").value = "";
       document.getElementById("ownNewPasswordInput").value = "";
+      const isFirstTimeForce = Boolean(currentUser && currentUser.mustChangePassword);
+      const currGroup = document.getElementById("currentPassGroup");
+      const currInput = document.getElementById("ownCurrentPasswordInput");
+
+      // Show current password field unless it's a forced first-time password change
+      if (isFirstTimeForce) {
+        currGroup.classList.add("hidden");
+        currInput.required = false;
+      } else {
+        currGroup.classList.remove("hidden");
+        currInput.required = true;
+      }
+
       document.getElementById("closeSetPassBtn").classList.toggle("hidden", force);
       document.getElementById("skipOwnPassBtn").classList.toggle("hidden", force);
       document.getElementById("setNewPasswordModal").classList.remove("hidden");
@@ -1350,18 +1412,22 @@
 
     async function handleChangeOwnPasswordSubmit(e) {
       e.preventDefault();
+      const currentPassword = document.getElementById("ownCurrentPasswordInput").value.trim();
       const newPassword = document.getElementById("ownNewPasswordInput").value.trim();
       const btn = document.getElementById("saveOwnPassBtn");
       btn.disabled = true;
       btn.textContent = "Updating...";
 
       try {
-        const res = await callApi({
+        const payload = {
           action: "changeOwnPassword",
           username: currentUser.username,
-          token: authToken,
           newPassword: newPassword
-        });
+        };
+        if (!currentUser.mustChangePassword) {
+          payload.currentPassword = currentPassword;
+        }
+        const res = await callApi(payload);
         if (res.status === "success") {
           currentUser.mustChangePassword = false;
           alert(res.message);
@@ -1493,7 +1559,6 @@
       const res = await callApi({
         action: "getTrips",
         username: currentUser.username,
-        token: authToken,
         secretId: selectedBus.secretId
       });
 
@@ -1520,7 +1585,7 @@
 
       const firstDay = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const todayStr = new Date().toISOString().split("T")[0];
+      const todayStr = getISTTodayDateStr();
       const tripDatesSet = new Set(currentBusTrips.map(t => t.tripDate));
 
       let html = "";
@@ -1622,7 +1687,6 @@
       const res = await callApi({
         action: "getLogs",
         username: currentUser.username,
-        token: authToken,
         mode: mode
       });
 
@@ -1640,7 +1704,6 @@
       if (mode === "today") {
         container.innerHTML = logs.map(renderLogRow).join("");
       } else {
-        // Group logs by log_date (Newest date first)
         const grouped = {};
         logs.forEach(l => {
           const d = l.log_date || "Unknown Date";
@@ -1698,8 +1761,7 @@
 
       const res = await callApi({
         action: "getBlocked",
-        username: currentUser.username,
-        token: authToken
+        username: currentUser.username
       });
 
       if (res.status !== "success") {
@@ -1748,14 +1810,14 @@
 
     async function unblockIp(ip) {
       if (!confirm(`Unblock IP address "${ip}"?`)) return;
-      const res = await callApi({ action: "unblockIp", username: currentUser.username, token: authToken, ipAddress: ip });
+      const res = await callApi({ action: "unblockIp", username: currentUser.username, ipAddress: ip });
       if (res.status === "success") await loadBlockedList();
       else alert(res.message || "Failed to unblock IP.");
     }
 
     async function unblockDevice(devId) {
       if (!confirm(`Unblock device "${devId}"?`)) return;
-      const res = await callApi({ action: "unblockDevice", username: currentUser.username, token: authToken, deviceId: devId });
+      const res = await callApi({ action: "unblockDevice", username: currentUser.username, deviceId: devId });
       if (res.status === "success") await loadBlockedList();
       else alert(res.message || "Failed to unblock device.");
     }
@@ -1804,7 +1866,6 @@
         const res = await callApi({
           action: "addMultiTrip",
           username: currentUser.username,
-          token: authToken,
           secretIds: selectedIds,
           tripDate: document.getElementById("multiTripDate").value,
           tripTime: document.getElementById("multiTripTime").value,
@@ -1878,7 +1939,7 @@
       const container = document.getElementById("adminUsersContainer");
       container.innerHTML = `<div class="empty-state">Loading users...</div>`;
 
-      const res = await callApi({ action: "getUsers", username: currentUser.username, token: authToken });
+      const res = await callApi({ action: "getUsers", username: currentUser.username });
       if (res.status !== "success") {
         container.innerHTML = `<div class="empty-state">${escapeHtml(res.message || "Failed to load users.")}</div>`;
         return;
@@ -1950,7 +2011,6 @@
         const res = await callApi({
           action: "addUser",
           username: currentUser.username,
-          token: authToken,
           newUsername, newPassword, newProfile, newRole, allowedBuses
         });
 
@@ -2007,7 +2067,6 @@
         const res = await callApi({
           action: "updateUser",
           username: currentUser.username,
-          token: authToken,
           targetUsername, newProfile, newRole, allowedBuses, resetPassword
         });
 
@@ -2026,7 +2085,7 @@
 
     async function deleteManagedUser(targetUsername) {
       if (!confirm(`Are you sure you want to permanently remove user "${targetUsername}"?`)) return;
-      const res = await callApi({ action: "deleteUser", username: currentUser.username, token: authToken, targetUsername });
+      const res = await callApi({ action: "deleteUser", username: currentUser.username, targetUsername });
       if (res.status === "success") await loadManagedUsers();
       else alert(res.message || "Failed to remove user.");
     }
@@ -2068,7 +2127,6 @@
         const res = await callApi({
           action: "addBus",
           username: currentUser.username,
-          token: authToken,
           busName: document.getElementById("newBusName").value.trim(),
           busNumber: document.getElementById("newBusNumber").value.trim(),
           ownerName: document.getElementById("newBusOwner").value.trim(),
@@ -2093,7 +2151,7 @@
 
     async function deleteBus(secretId, busName) {
       if (!confirm(`Are you sure you want to remove "${busName}"?`)) return;
-      const res = await callApi({ action: "deleteBus", username: currentUser.username, token: authToken, secretId });
+      const res = await callApi({ action: "deleteBus", username: currentUser.username, secretId });
       if (res.status === "success") {
         allBuses = allBuses.filter(b => b.secretId !== secretId);
         updateFrontActionButtons();
@@ -2114,7 +2172,6 @@
         const res = await callApi({
           action: "addTrip",
           username: currentUser.username,
-          token: authToken,
           secretId: selectedBus.secretId,
           tripDate: document.getElementById("tripDateInput").value,
           tripTime: document.getElementById("tripTimeInput").value,
@@ -2142,33 +2199,39 @@
 
     async function deleteTrip(tripId) {
       if (!confirm("Delete this scheduled trip?")) return;
-      const res = await callApi({
-        action: "deleteTrip",
-        username: currentUser.username,
-        token: authToken,
-        secretId: selectedBus.secretId,
-        tripId
-      });
-      if (res.status === "success") {
-        currentBusTrips = currentBusTrips.filter(t => t.tripId !== tripId);
-        renderCalendar();
-        renderTripsList();
+      try {
+        const res = await callApi({
+          action: "deleteTrip",
+          username: currentUser.username,
+          secretId: selectedBus.secretId,
+          tripId
+        });
+        if (res.status === "success") {
+          currentBusTrips = currentBusTrips.filter(t => t.tripId !== tripId);
+          renderCalendar();
+          renderTripsList();
+        } else {
+          alert(res.message || "Failed to delete trip.");
+        }
+      } catch (err) {
+        alert("Network error while deleting trip. Please try again.");
       }
     }
 
     async function logoutCurrentDevice() {
-      await callApi({ action: "logout", username: currentUser.username, token: authToken });
+      await callApi({ action: "logout", username: currentUser.username });
       forceLocalLogout();
     }
 
     async function logoutAllDevices() {
       if (!confirm("Sign out from all active devices immediately?")) return;
-      await callApi({ action: "logoutAll", username: currentUser.username, token: authToken });
+      await callApi({ action: "logoutAll", username: currentUser.username });
       forceLocalLogout();
     }
 
     function forceLocalLogout() {
-      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(USER_META_KEY);
+      localStorage.removeItem("ctp_auth_session_v1");
       location.reload();
     }
   </script>
